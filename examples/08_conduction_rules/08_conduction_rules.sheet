@@ -1,0 +1,36 @@
+-- 08 CONDUCTION RULES
+--
+-- A groove, where the articulation lives in a separate file: groove.conductions
+-- The notes say WHAT to play, the conduction rules HOW to play it.
+-- (like HTML and CSS)
+--
+-- Manual: https://www.werckme.org/manual#conduction-rules
+--
+-- play it:    sheetp 08_conduction_rules.sheet
+-- compile it: sheetc 08_conduction_rules.sheet   (creates a MIDI file)
+
+using "../instrument.config";
+using "../pitchmaps/defaultMIDI.pitchmap";
+-- try to comment out the next line and listen to the difference
+using "./groove.conductions";
+
+tempo: 96;
+
+[
+instrument: drums;
+{
+    h16 h h h h h h h h h h h h h h h | % | % | % |
+}
+{
+    o4 x o8 o x4 | o4 x o8 o x4 | o4 x o8 o x4 | o4 x o8 o x8 x |
+}
+]
+
+[
+instrument: bass;
+{
+    -- walking bass over Cm7 | F7 | Cm7 | Dm7b5 G7
+    -- "&" repeats the previous pitch
+     c,8 & d, & eb, & e,16 c,8.~ | &16 f,16 &8 eb, & d, & db, & | c,8 & g, & bb, a, ab, & | d,8 & ab, & g, & b,, & |
+}
+]

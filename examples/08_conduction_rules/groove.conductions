@@ -1,0 +1,30 @@
+-- Conduction rules: selectors choose the notes, declarations change them.
+--   selector(s) { declaration; ... }
+
+-- hihat: quiet in general ...
+instrument(drums) pitch(h) {
+    velocity = 45;
+}
+-- ... louder on the beats ...
+instrument(drums) pitch(h) onBeat(1 2 3 4) {
+    velocity = 95;
+}
+-- ... and a bit louder on the off beats
+instrument(drums) pitch(h) onBeat(1.5 2.5 3.5 4.5) {
+    velocity = 70;
+}
+
+-- snare: slightly behind the beat (laid back)
+instrument(drums) pitch(x) {
+    timeOffset = 0.03; -- in quarters
+}
+
+-- bass: accent on beat 1 ...
+instrument(bass) onBeat(1) {
+    velocity += 20%;
+}
+-- ... and short, quiet ghost notes between the beats
+instrument(bass) notOnBeat(1 2 3 4) {
+    velocity -= 30%;
+    duration -= 50%;
+}
