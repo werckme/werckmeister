@@ -1,0 +1,8 @@
+-- Chord definitions: a chord symbol and its degrees with their semitones above the root.
+-- "X" is the placeholder for the root: X7 stands for C7, F7, G7, ...
+--
+-- Degrees in parentheses are adjunct degrees: they are not played,
+-- unless a template forces them with a leading "!" (e.g. !VI).
+--
+--      root   third   fifth   sixth     seventh
+X7:     I=0    III=4   V=7     (VI=9)    VII=10
