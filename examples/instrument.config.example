@@ -1,0 +1,58 @@
+-- Instrument configuration shared by all examples.
+--
+-- HOW TO USE:
+--   copy this file to "instrument.config" (in the same folder)
+--   and adjust the device line below to your setup.
+--   All example sheets include "instrument.config".
+
+---------------------------------------------------------------------
+-- 1) SETUP YOUR DEVICE
+---------------------------------------------------------------------
+-- Option A: an external MIDI device (or software synth, DAW, ...)
+--   to get a list of your available MIDI devices
+--   execute "sheetp --list"
+--   _useDevice matches a part of the device name,
+--   e.g. "FLUID" matches "FLUID Synth"
+--   (alternatively you can use the port number: _usePort=1)
+--
+--      name              type   device
+device: MyDevice          midi   _useDevice="FLUID";
+
+-- Option B: the internal FluidSynth with a General MIDI soundfont.
+--   Comment out the line above, uncomment the line below and
+--   set _useFont to the path of a .sf2 file on your machine.
+--   (a free GM soundfont is e.g. "FluidR3_GM.sf2")
+--
+-- device: MyDevice       fluidSynth _useFont="/path/to/FluidR3_GM.sf2";
+
+---------------------------------------------------------------------
+-- 2) INSTRUMENTS
+---------------------------------------------------------------------
+-- The program numbers (_pc) refer to the General MIDI sound set.
+-- If your device is not GM compatible, change _pc (and add _bankMsb/_bankLsb
+-- if your device needs a bank select) to sounds that fit.
+--
+--             name           device              channel  program
+instrumentDef: piano          _onDevice=MyDevice  _ch=0    _pc=0;   -- Acoustic Grand Piano
+instrumentDef: epiano         _onDevice=MyDevice  _ch=1    _pc=4;   -- Electric Piano 1
+instrumentDef: organ          _onDevice=MyDevice  _ch=2    _pc=16;  -- Drawbar Organ
+instrumentDef: guitar         _onDevice=MyDevice  _ch=3    _pc=24;  -- Acoustic Guitar (nylon)
+instrumentDef: bass           _onDevice=MyDevice  _ch=4    _pc=32;  -- Acoustic Bass
+instrumentDef: strings        _onDevice=MyDevice  _ch=5    _pc=48;  -- String Ensemble 1
+instrumentDef: brass          _onDevice=MyDevice  _ch=6    _pc=61;  -- Brass Section
+instrumentDef: lead           _onDevice=MyDevice  _ch=7    _pc=73;  -- Flute
+instrumentDef: drums          _onDevice=MyDevice  _ch=9    _pc=0;   -- GM Drums (channel 10)
+
+---------------------------------------------------------------------
+-- 3) MIXING (optional)
+---------------------------------------------------------------------
+-- volume and pan: 0..100 (pan 50 = center)
+instrumentConf: piano   volume 80 pan 50;
+instrumentConf: epiano  volume 70 pan 40;
+instrumentConf: organ   volume 65 pan 60;
+instrumentConf: guitar  volume 70 pan 35;
+instrumentConf: bass    volume 80 pan 50;
+instrumentConf: strings volume 60 pan 55;
+instrumentConf: brass   volume 65 pan 65;
+instrumentConf: lead    volume 75 pan 45;
+instrumentConf: drums   volume 80 pan 50;

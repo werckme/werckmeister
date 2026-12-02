@@ -1,0 +1,43 @@
+-- 04 VOLTA
+--
+-- "Jingle Bells" (James Lord Pierpont, 1857), chorus
+--
+-- Manual: https://www.werckme.org/manual#volta
+--
+-- play it:    sheetp 04_volta.sheet
+-- compile it: sheetc 04_volta.sheet   (creates a MIDI file)
+
+using "../instrument.config";
+
+tempo: 140;
+
+-- Volta brackets (first and second ending):
+--   |^1  starts the first ending, played the first time
+--   :|^2 jumps back, the second time the second ending is played instead
+--
+-- Every voice needs the same repeats and endings.
+-- Note: "|^1" replaces the bar line, so the line before has no "|" at its end.
+
+[
+instrument: piano;
+{ -- voice 1: the melody
+    e4 e e2  | e4 e e2   | e4 g c4. d8 | e1        |
+    f4 f f4. f8 | f4 e e e8 e
+    |^1 e4 d d e | d2 g2 :|^2 g4 g f d | c1 |
+}
+{ -- voice 2: the accompaniment
+    \p
+    <e, g, c>1 | <e, g, c>1 | <c, e, g,>1 | <e, g, c>1 |
+    <f, a, c>1 | <e, g, c>1
+    |^1 <f#, a, c>1 | <d, g, b,>1 :|^2 <f, g, b,>1 | <c, e, g,>1 |
+}
+]
+
+[
+instrument: bass;
+{
+    c,1 | c,1 | c,1 | c,1 |
+    f,1 | c,1
+    |^1 d,1 | g,,1 :|^2 g,,1 | c,1 |
+}
+]

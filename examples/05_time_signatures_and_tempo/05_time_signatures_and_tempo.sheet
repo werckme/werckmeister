@@ -1,0 +1,50 @@
+-- 05 TIME SIGNATURES AND TEMPO
+--
+-- "Wiegenlied" (Johannes Brahms, Op. 49 No. 4)
+--
+-- Manual: https://www.werckme.org/manual#time-signatures
+--         https://www.werckme.org/manual#tempo
+--
+-- play it:    sheetp 05_time_signatures_and_tempo.sheet
+-- compile it: sheetc 05_time_signatures_and_tempo.sheet   (creates a MIDI file)
+
+using "../instrument.config";
+
+-- the tempo of the whole piece
+tempo: 72;
+
+[
+instrument: piano;
+{ -- voice 1: the melody
+    -- The default time signature is 4/4.
+    -- The song starts with an upbeat of one quarter: a single 1/4 bar.
+    /signature: 1 4/
+    e8 e |
+    -- from here on: 3/4
+    /signature: 3 4/
+    g4. e8 e4 | g2 e8 g | c'4 b4. a8 | a4 g d8 e  |
+    f4 d d8 e | f2 d8 f | b8 a g4 b  | c'2 c8 c   |
+    c'2 a8 f  | g2 e8 c | f4 g a     | g2 c8 c    |
+    c'2 a8 f  | g2 e8 c |
+    -- A tempo meta event inside a voice changes the tempo of this voice only.
+    -- So for a ritardando, every voice gets the same tempo events.
+    /tempo: 64/
+    f4 e d |
+    /tempo: 52/
+    c2. |
+}
+{ -- voice 2: the accompaniment
+    \p
+    /signature: 1 4/
+    r4 |
+    /signature: 3 4/
+    c,,4  <c, e, g,>  <c, e, g,>  | c,,4  <c, e, g,>  <c, e, g,>  | g,,,4 <b,, d, f,> <b,, d, f,> | g,,,4 <b,, d, f,> <b,, d, f,> |
+    g,,,4 <b,, d, f,> <b,, d, f,> | g,,,4 <b,, d, f,> <b,, d, f,> | g,,,4 <b,, d, f,> <b,, d, f,> | c,,4  <c, e, g,>  <c, e, g,>  |
+    f,,4  <c, f, a,>  <c, f, a,>  | c,,4  <c, e, g,>  <c, e, g,>  | d,,4  <d, f, a,>  <d, f, a,>  | c,,4  <c, e, g,>  <c, e, g, bb,>  |
+    f,,4  <c, f, a,>  <c, f, a,>  | c,,4  <c, e, g,>  <c, e, g,>  |
+    /tempo: 64/
+    g,,,4 <b,, d, f,> <b,, d, f,> |
+    /tempo: 52/
+    <c,,, c,,>2. |
+}
+]

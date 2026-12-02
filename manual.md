@@ -662,6 +662,17 @@ c4 d e f :| g a b c' |
 c4 d e f |: g a b ab :| c'1
 ```
 
+To end one repeated section and start the next one right away, write `:|:`.
+*(`:| |:` would add an empty bar between both sections)*
+
+```language=Werckmeister,type=single,tempo=200
+c4 d e f :|: g a b c' :|
+```
+
+> A repeat plays the exact same events again. Notes without a duration value keep the duration which is valid at that point, not the one at the beginning of the repeated bar.
+> E.g. in `c4 d e c | e f g2 | % |` the repeated `e` and `f` will be played as half notes.
+> To be on the safe side, give the first note of a repeated bar a duration value.
+
 #### Repeat multiple times
 ```language=Werckmeister,type=single,tempo=200
 c4 d e f :(x3)|: g a b ab :(x4)| c'1

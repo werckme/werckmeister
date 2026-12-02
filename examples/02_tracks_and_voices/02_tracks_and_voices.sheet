@@ -1,0 +1,41 @@
+-- 02 TRACKS AND VOICES
+--
+-- "Twinkle, Twinkle, Little Star" (traditional, "Ah! vous dirai-je, maman")
+--
+-- Manual: https://www.werckme.org/manual#tracks-and-voices
+--
+-- play it:    sheetp 02_tracks_and_voices.sheet
+-- compile it: sheetc 02_tracks_and_voices.sheet   (creates a MIDI file)
+
+using "../instrument.config";
+
+tempo: 100;
+
+[ -- begin of a track
+instrument: piano;
+-- A track can have several voices, they are played simultaneously.
+{ -- voice 1: the melody
+
+    c'4 c' g' g' | a' a' g'2 | f'4 f' e' e' | d' d' c'2 |
+    g'4 g' f' f' | e' e' d'2 | g'4 g' f' f' | e' e' d'2 |
+    c'4 c' g' g' | a' a' g'2 | f'4 f' e' e' | d' d' c'2 |
+} -- end of voice 1
+
+{ -- voice 2: the accompaniment
+    -- A chord: notes in angle brackets "<>" sound simultaneously.
+    \p -- play this voice softly (dynamics: \ppppp ... \fffff)
+    <c e g>1     | <c f a>2 <c e g>2 | <c f a>2 <c e g>2 | <b, d g>2 <c e g>2 |
+    <c e g>2 <b, d g>2 | <c e g>2 <b, d g>2 | <c e g>2 <b, d g>2 | <c e g>2 <b, d g>2 |
+    <c e g>1     | <c f a>2 <c e g>2 | <c f a>2 <c e g>2 | <b, d g>2 <c e g>2 |
+} -- end of voice 2
+] -- end of a track
+
+-- A second track for a second instrument.
+[
+instrument: bass;
+{
+    c,1    | f,2 c,  | f,2 c,  | g,,2 c, |
+    c,2 g,, | c,2 g,, | c,2 g,, | c,2 g,, |
+    c,1    | f,2 c,  | f,2 c,  | g,,2 c, |
+}
+]
