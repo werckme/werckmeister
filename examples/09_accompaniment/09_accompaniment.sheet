@@ -1,0 +1,58 @@
+-- 09 ACCOMPANIMENT
+--
+-- "Ode to Joy" (Ludwig van Beethoven), the melody from example 01,
+-- now with an accompaniment, generated from chord symbols and templates.
+--
+-- Manual: https://www.werckme.org/manual#accomp-my-melodies
+--
+-- play it:    sheetp 09_accompaniment.sheet
+-- compile it: sheetc 09_accompaniment.sheet   (creates a MIDI file)
+
+using "../instrument.config";
+-- the chord definitions: what does "G" or "D7" mean
+using "../chords/default.chords";
+
+tempo: 120;
+
+-- The melody
+[
+instrument: lead;
+{
+    e'4 e' f' g' | g' f' e' d' | c' c' d' e' | e'4. d'8 d'2 |
+    e'4 e' f' g' | g' f' e' d' | c' c' d' e' | d'4. c'8 c'2 |
+    d'4 d' e' c' | d' e'8 f' e'4 c' | d' e'8 f' e'4 d' | c' d' g2 |
+    e'4 e' f' g' | g' f' e' d' | c' c' d' e' | d'4. c'8 c'2 |
+}
+]
+
+-- Templates: instead of notes, they use degrees of the current chord.
+-- I = root, III = third, V = fifth, ...
+-- "," and "'" work like with notes.
+[
+template: alberti;
+instrument: piano;
+{
+    \p
+    I,8 V, III, V, I, V, III, V, |
+}
+]
+
+[
+template: bass;
+instrument: bass;
+{
+    I,,4 V,, I,, V,, |
+}
+]
+
+-- The chords: one chord per bar, or several chords sharing a bar.
+[
+type: accomp;
+{
+    /template: alberti bass/
+    C     | G     | C     | G       |
+    C     | G     | C     | G C     |
+    G C   | G C   | G C   | A- D7 G G |
+    C     | G     | C     | G C     |
+}
+]
