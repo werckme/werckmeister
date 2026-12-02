@@ -1,0 +1,17 @@
+-- General MIDI drum set
+--
+-- Single character aliases can be written without quotes in a sheet (o, x, h),
+-- except the predefined ones: c d e f g a b r t.
+-- A single character alias can have octave variants (h', m,),
+-- but each variant needs its own entry.
+-- Aliases with more than one character always need quotes ("cy").
+--
+--  alias   pitch     MIDI note
+"o":        c,,    -- 36 bass drum
+"x":        d,,    -- 38 snare
+"h":        f#,,   -- 42 hihat closed
+"h'":       bb,,   -- 46 hihat open
+"m'":       c,     -- 48 high tom
+"m":        b,,    -- 47 middle tom
+"m,":       g,,    -- 43 low tom
+"cy":       c#,    -- 49 crash cymbal

@@ -1,0 +1,31 @@
+-- 07 DRUMS
+--
+-- A basic rock beat with a fill
+--
+-- Manual: https://www.werckme.org/manual#write-for-drums
+--
+-- play it:    sheetp 07_drums.sheet
+-- compile it: sheetc 07_drums.sheet   (creates a MIDI file)
+
+using "../instrument.config";
+
+-- A pitchmap gives names (aliases) to pitches, see drums.pitchmap:
+--   o = bass drum, x = snare, h = hihat, h' = open hihat,
+--   m' m m, = high, middle and low tom, "cy" = crash cymbal
+-- Single character aliases need no quotes, longer ones do ("cy").
+using "./drums.pitchmap";
+
+tempo: 100;
+
+[
+instrument: drums;
+{ -- voice 1: hihat and cymbals
+    "cy"8 h h h h h h h | h8 h h h h h h h | %
+    |^1 h8 h h h h h h'4 :|^2 r1 | "cy"1 |
+}
+{ -- voice 2: bass drum, snare and toms
+    o4 x o x | o4 x o8 o x4 | o4 x o x
+    |^1 o4 x o8 o x4
+    :|^2 x16 x x x m' m' m' m' m m m m m, m, m, m, | o1 |
+}
+]
