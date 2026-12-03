@@ -1,0 +1,40 @@
+-- 11 PHRASES
+--
+-- "Für Elise" (Ludwig van Beethoven), the beginning
+--
+-- Manual: https://www.werckme.org/manual#phrases
+--
+-- play it:    sheetp 11_phrases.sheet
+-- compile it: sheetc 11_phrases.sheet   (creates a MIDI file)
+
+using "../instrument.config";
+
+tempo: 70;
+
+-- A phrase is a named sequence of events, without bar lines.
+motif = e'16 d#' e' b d' c';
+leftHandA = a,,16 e, a,;
+leftHandE = e,,16 e, g#,;
+
+-- Use a phrase:
+--   >"name"duration    the phrase is stretched to fit the duration
+--   >>"name"duration   the phrase is cut off (or filled with rests)
+
+[
+instrument: piano;
+{ -- right hand
+    -- the upbeat: only the first two notes of the motif
+    /signature: 1 8/
+    >>"motif"8 |
+    /signature: 3 8/
+    >"motif"4. | a8 r16 c e a | b8 r16 e g# b | c'8 r16 e e' d#' |
+    >"motif"4. | a8 r16 c e a | b8 r16 e c' b | a4. |
+}
+{ -- left hand
+    /signature: 1 8/
+    r8 |
+    /signature: 3 8/
+    r4. | >"leftHandA"8. r8. | >"leftHandE"8. r8. | >"leftHandA"8. r8. |
+    r4. | >"leftHandA"8. r8. | >"leftHandE"8. r8. | >"leftHandA"8. r8. |
+}
+]
