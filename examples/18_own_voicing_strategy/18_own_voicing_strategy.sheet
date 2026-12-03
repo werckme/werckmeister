@@ -1,0 +1,67 @@
+-- 18 OWN VOICING STRATEGY
+--
+-- The chords of 17, played three times: close, as "drop 2" and as "drop 3".
+-- The drop strategy is written in lua, see drop.lua.
+--
+-- Manual: https://www.werckme.org/manual#voicing-strategies
+--
+-- play it:    sheetp 18_own_voicing_strategy.sheet
+-- compile it: sheetc 18_own_voicing_strategy.sheet   (creates a MIDI file)
+
+using "../instrument.config";
+using "../chords/default.chords";
+using "../lua/voicings/voicelead.lua";
+using "./drop.lua";
+
+tempo: 120;
+
+-- close: all four voices within one octave
+[
+template: close;
+instrument: piano;
+{
+    /voicingStrategy: voicelead/
+    <I III V VII>2 & |
+}
+]
+
+-- the close chord first, then our own strategy drops one voice
+[
+template: drop2;
+instrument: piano;
+{
+    /voicingStrategy: voicelead/
+    /voicingStrategy: drop _voice=2/
+    <I III V VII>2 & |
+}
+]
+
+[
+template: drop3;
+instrument: piano;
+{
+    /voicingStrategy: voicelead/
+    /voicingStrategy: drop _voice=3/
+    <I III V VII>2 & |
+}
+]
+
+[
+template: bass;
+instrument: bass;
+{
+    I,,2 V,, |
+}
+]
+
+[
+type: accomp;
+{
+    /template: close bass/
+    A-7 | D7 | Gmaj7 | Cmaj7 | F#-7b5 | B7 | E-7 | E-7 |
+    /template: drop2 bass/
+    A-7 | D7 | Gmaj7 | Cmaj7 | F#-7b5 | B7 | E-7 | E-7 |
+    /template: drop3 bass/
+    A-7 | D7 | Gmaj7 | Cmaj7 | F#-7b5 | B7 | E-7 | E-7 |
+}
+]

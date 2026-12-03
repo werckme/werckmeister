@@ -1412,8 +1412,150 @@ withTag(myTag) {
 ```
 
 
-#### TBD
-##### Voicing strategies
+## Voicing Strategies
+A voicing strategy decides how the degrees of a chord are arranged, for example which octave each note gets.
+Use `voicingStrategy` in a template or in an instrument config.
+
+These strategies come with Werckmeister, see the `lua/voicings` folder:
+* [simple](#simple)
+* [voicelead](#voicelead)
+* [inversion](#inversion)
+* [guitar](#guitar)
+
+```
+using "lua/voicings/voicelead.lua";
+[
+template: myTemplate;
+instrument: piano;
+{
+    /voicingStrategy: voicelead/
+    <I III V VII>1
+}
+]
+```
+
+### Chain Voicing Strategies
+Several strategies can be applied one after another. Each strategy gets the result of the previous one.
+Use one `voicingStrategy` command per strategy:
+```
+{
+    /voicingStrategy: guitar/
+    /voicingStrategy: voicelead/
+    /voicingStrategy: simple _range="alto"/
+    <I III V VII>1
+}
+```
+or in an instrument config:
+```
+instrumentConf: piano
+    voicingStrategy guitar
+    voicingStrategy voicelead
+    voicingStrategy simple _range="alto";
+```
+
+### Write Your Own Voicing Strategy
+A voicing strategy is a lua file with a `solve` function. Like for [mods](#mods):
+* the name of the lua file is the name of the strategy
+* parameters are defined in a global `parameters` table (see [Define Mod Parameters](#define-mod-parameters))
+
+This is the most minimalistic implementation you could write:
+```lua
+function solve(chord, pitches, params)
+    return pitches
+end
+```
+
+### `chord` argument
+Information about the current chord. For example `D-7`:
+```lua
+{
+    -- the chord base as text, e.g. "D"
+    strBase = string,
+
+    -- the chord options as text, e.g. "-7"
+    strOptions = string,
+
+    -- the chord base as number, c=0, c#=1, ... b=11
+    rootPitch = number,
+
+    -- the degrees of the chord definition (see Chords)
+    -- key: the degree, value: the semitones to the root
+    -- e.g. { [1]=0, [2]=2, [3]=3, [4]=5, [5]=7, [6]=9, [7]=10 }
+    degrees = { },
+
+    -- functions
+    -- whether the chord has a 7th, 9th, 11th or 13th
+    has7 = function, -- chord:has7()
+    has9 = function, -- chord:has9()
+    has11 = function, -- chord:has11()
+    has13 = function, -- chord:has13()
+
+    -- whether a degree is an adjunct chord tone (see Adjunct Chord Tones)
+    isDegreeAdjunct = function -- chord:isDegreeAdjunct(6)
+}
+```
+
+### `pitches` argument
+The pitches to arrange, one entry per degree of the template event. For example `<I III V VII>` on `D-7`:
+```lua
+{
+    {
+        -- the degree of this pitch
+        degree = 1,
+        -- the semitones from c, can be greater than 11
+        pitch = 2,
+        -- the octave, 0 is the octave of the middle c
+        octave = 0
+    },
+    { degree = 3, pitch = 5,  octave = 0 },
+    { degree = 5, pitch = 9,  octave = 0 },
+    { degree = 7, pitch = 12, octave = 0 }
+}
+```
+The helper functions `toMidiPitch(pitch)` and `fromMidiPitch(midiValue)` from `lua/com/com.lua` convert a pitch into a MIDI note number and back.
+
+### `params` argument
+Contains the params if any. All values are strings. See [Define Mod Parameters](#define-mod-parameters)
+
+### return value
+Returns the arranged pitches, in the same format as the [pitches](#pitches-argument) argument.
+
+### Example
+A "drop 2" voicing, the second highest voice is moved one octave down.
+
+drop.lua:
+```lua
+require "lua/com/com"
+
+parameters = {
+    { name="voice", default="2" }
+}
+
+function solve(chord, pitches, params)
+    local voice = tonumber(params.voice)
+    -- sort from low to high
+    table.sort(pitches, function(a, b) return toMidiPitch(a) < toMidiPitch(b) end)
+    local dropped = pitches[#pitches - voice + 1]
+    if dropped ~= nil then
+        dropped.octave = dropped.octave - 1
+    end
+    return pitches
+end
+```
+
+```
+using "./drop.lua";
+[
+template: myTemplate;
+instrument: piano;
+{
+    /voicingStrategy: voicelead/
+    /voicingStrategy: drop _voice=2/
+    <I III V VII>1
+}
+]
+```
+
 
 
 ## References
@@ -2198,17 +2340,13 @@ Set the time signature of the current track.
 |:--- |:--- |:--- |:--- |
 | use | 1 | The name of the strategy to load. This is the only "unique" parameter for this command. All further parameters are specific to its related strategy. | text |
 
-Adds a modification to the track.
+Sets the voicing strategy, which decides how the degrees of a chord are arranged.
 
  #### example
 
- `/voicingStrategy: asNotated/`
+ `/voicingStrategy: voicelead/`
 
- Voicing strategies can be external lua scripts, or one of these internal strategies:
-
- * asNotated
-
- * simpleGuitar
+ Voicing strategies are lua scripts, see the `lua/voicings` folder and [Voicing Strategies](#voicing-strategies).
 <br><br><br>
 
 ### `volume`
