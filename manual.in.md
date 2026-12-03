@@ -795,6 +795,8 @@ The declaration `velocity = 51;` set the velocity to the value `51` to the selec
 
 Find here a complete list of all supported [selectors](#conductor-selectors) and [declarations](#conductor-declarations).
 
+> If several rules change the same declaration of an event, only the last rule is applied (just like CSS). `+=` and `-=` of different rules are not accumulated.
+
 A declaration knows 3 types of value assignment:
 
 ### Assign
