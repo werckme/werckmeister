@@ -7,12 +7,10 @@
 namespace compiler
 {
     /// <command name="voicingStrategy" where="voice">
-    /// Adds a modification to the track.
+    /// Sets the voicing strategy, which decides how the degrees of a chord are arranged.
     /// #### example
-    /// `/voicingStrategy: asNotated/`
-    /// Voicing strategies can be external lua scripts, or one of these internal strategies:
-    /// * asNotated
-    /// * simpleGuitar
+    /// `/voicingStrategy: voicelead/`
+    /// Voicing strategies are lua scripts, see the `lua/voicings` folder and [Voicing Strategies](#voicing-strategies).
     /// </command>
     /// <param name="use" position="0" type="text">The name of the strategy to load. This is the only "unique" parameter for this command. All further parameters are specific to its related strategy.</param>
 
