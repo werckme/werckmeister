@@ -1,0 +1,67 @@
+-- 15 MARK AND JUMP
+--
+-- "Twinkle, Twinkle, Little Star" (traditional), A B A with a coda
+--
+-- Manual: https://www.werckme.org/manual#markjump
+--
+-- play it:    sheetp 15_mark_and_jump.sheet
+-- compile it: sheetc 15_mark_and_jump.sheet   (creates a MIDI file)
+
+using "../instrument.config";
+using "../chords/default.chords";
+
+tempo: 100;
+
+-- Form:  A  B  (jump back to A)  A  (jump to the coda)  Coda
+--   /mark: name/                  sets a mark
+--   /jump: name/                  jumps to a mark
+--   /jump: name _ignore=1/        ignores the jump the first time
+--
+-- Jumps happen while compiling, not while playing back: every jump writes
+-- the jumped over part again into the MIDI file. To prevent huge MIDI files,
+-- a single jump can be performed at most 200 times.
+
+[
+instrument: piano;
+{
+    /mark: begin/
+    c'4 c' g' g' | a' a' g'2 | f'4 f' e' e' | d' d' c'2 |
+    /jump: coda _ignore=1/
+    g'4 g' f' f' | e' e' d'2 | g'4 g' f' f' | e' e' d'2 |
+    /jump: begin/
+    /mark: coda/
+    f'4 f' e' e' | d'2 d' | c'1 |
+}
+]
+
+[
+template: piano;
+instrument: piano;
+{
+    \p
+    <I, III, V,>4 & & & |
+}
+]
+
+[
+template: bass;
+instrument: bass;
+{
+    I,,2 V,, |
+}
+]
+
+-- Every voice has its own marks and jumps, so the chords need them too.
+[
+type: accomp;
+{
+    /template: piano bass/
+    /mark: begin/
+    C | F C | F C | G C |
+    /jump: coda _ignore=1/
+    C G | C G | C G | C G |
+    /jump: begin/
+    /mark: coda/
+    F C | G | C |
+}
+]
