@@ -1,0 +1,98 @@
+-- 17 VOICING STRATEGIES
+--
+-- A minor II V I, played five times, each time with an other voicing strategy.
+-- At the end the same chords with several strategies chained together.
+-- A voicing strategy decides how the degrees of a chord are arranged.
+--
+-- Manual: https://www.werckme.org/manual#voicingstrategy
+--
+-- play it:    sheetp 17_voicing_strategies.sheet
+-- compile it: sheetc 17_voicing_strategies.sheet   (creates a MIDI file)
+
+using "../instrument.config";
+using "../chords/default.chords";
+using "../lua/voicings/simple.lua";
+using "../lua/voicings/voicelead.lua";
+using "../lua/voicings/inversion.lua";
+using "../lua/voicings/guitar.lua";
+
+tempo: 120;
+
+-- the same template four times, only the strategy differs
+
+-- simple: every chord in root position, the voicing jumps around
+[
+template: simple;
+instrument: piano;
+{
+    /voicingStrategy: simple/
+    <I III V VII>2 & |
+}
+]
+
+-- voicelead: every voice moves to the nearest note of the next chord
+[
+template: voicelead;
+instrument: piano;
+{
+    /voicingStrategy: voicelead/
+    <I III V VII>2 & |
+}
+]
+
+-- inversion: the lowest note is moved one octave up
+[
+template: inversion;
+instrument: piano;
+{
+    /voicingStrategy: inversion/
+    <I III V VII>2 & |
+}
+]
+
+-- guitar: spread like a chord grip on a guitar
+[
+template: guitar;
+instrument: piano;
+{
+    /voicingStrategy: guitar/
+    <I III V VII>2 & |
+}
+]
+
+-- chained: the strategies are applied one after another,
+-- here: spread like a guitar, then voice leading, then kept in the alto range
+[
+template: chained;
+instrument: piano;
+{
+    /voicingStrategy: guitar/
+    /voicingStrategy: voicelead/
+    /voicingStrategy: simple _range="alto"/
+    <I III V VII>2 & |
+}
+]
+
+[
+template: bass;
+instrument: bass;
+{
+    I,,2 V,, |
+}
+]
+
+[
+type: accomp;
+{
+    /template: simple bass/
+    A-7 | D7 | Gmaj7 | Cmaj7 | F#-7b5 | B7 | E-7 | E-7 |
+    /template: voicelead bass/
+    A-7 | D7 | Gmaj7 | Cmaj7 | F#-7b5 | B7 | E-7 | E-7 |
+    /template: inversion bass/
+    A-7 | D7 | Gmaj7 | Cmaj7 | F#-7b5 | B7 | E-7 | E-7 |
+    /template: guitar bass/
+    A-7 | D7 | Gmaj7 | Cmaj7 | F#-7b5 | B7 | E-7 | E-7 |
+    /template: chained bass/
+    A-7 | D7 | Gmaj7 | Cmaj7 | F#-7b5 | B7 | E-7 | E-7 |
+}
+]
