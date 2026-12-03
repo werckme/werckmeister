@@ -1,0 +1,16 @@
+-- withTag selects all events with the given tag
+
+-- the second half is played as a soft echo
+withTag(echo) {
+    velocity -= 40%;
+}
+
+-- accents
+withTag(acc) {
+    velocity += 25%;
+}
+
+-- short, detached quarter notes
+withTag(short) {
+    duration -= 50%;
+}

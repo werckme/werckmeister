@@ -30,7 +30,8 @@ instrument: piano;
     <c, g,>1 |
 }
 { -- right hand
-    -- only the tagged chords are played staccato
+    -- "stac"@ adds a tag to an event, a mod can use it to filter events.
+    -- Here only the tagged chords are played staccato.
     /mod: staccato _forTag=stac/
     r4 "stac"@<e g bb>4 r4 "stac"@<e g bb>4 | r4 "stac"@<eb f a>4 r4 "stac"@<eb f a>4 |
     r4 "stac"@<e g bb>4 r4 "stac"@<e g bb>4 | r4 "stac"@<e g bb>4 r4 "stac"@<e g bb>4 |
