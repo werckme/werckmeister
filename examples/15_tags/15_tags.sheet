@@ -26,14 +26,18 @@ instrument: piano;
     c'4 d'8 c' b a      | b4 c'8 b a g          | f#4 g8 a b g     | a2. |
     /beginTag: echo/
     d'4 g8 a b c'       | d'4 "short"@g "short"@g | e'4 c'8 d' e' f#' | g'4 "short"@g "short"@g |
-    c'4 d'8 c' b a      | b4 c'8 b a g          | a4 b8 a g f#     | g2.
+    c'4 d'8 c' b a      | b4 c'8 b a g          | a4 b8 a g f#     | g2. |
     /endTag: echo/
+    -- the echo is over, loud again
+    b'4 g'8 a' b' g'    | a'4 d'8 e' f#' d'     | g'4 e'8 f#' g' d' | c#'4 b8 c#' a4 |
+    a8 b c#' d' e' f#'  | g'4 f#' e'            | f#'4 a c#'        | d'2. |
 }
 { -- left hand
     /signature: 3 4/
     g,2 a,4 | b,2. | c2. | b,2. | a,2. | g,2. | d2.     | d,2. |
     /beginTag: echo/
-    g,2 a,4 | b,2. | c2. | b,2. | a,2. | g,2. | c4 d d, | g,2.
+    g,2 a,4 | b,2. | c2. | b,2. | a,2. | g,2. | c4 d d, | g,2. |
     /endTag: echo/
+    g,2. | f#,2. | e,2. | a,2. | a,2. | b,4 a, g, | a,2. | d,2. |
 }
 ]
