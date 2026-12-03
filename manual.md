@@ -702,6 +702,9 @@ g' f' e' d' |
 c'1 |
 ```
 
+> Jumps and repeats are resolved while compiling, not while playing back. Every jump writes the jumped over part again into the MIDI file: the more jumps, the bigger the file.
+> To prevent huge MIDI files, a single jump can be performed at most 200 times.
+
 ## Write for drums
 ### Pitchmaps
 With pitchmaps you are able to define own note symbols. This is useful especially for drum notes.<br>
