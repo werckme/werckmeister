@@ -1,0 +1,41 @@
+-- 13 MODVAL
+--
+-- The andalusian cadence (Am G F E) on a nylon guitar.
+-- The guitarStroke mod plays chords like a stroke over the strings,
+-- "modval" changes its speed while the piece is running.
+--
+-- Manual: https://www.werckme.org/manual#modval
+--
+-- play it:    sheetp 13_modval.sheet
+-- compile it: sheetc 13_modval.sheet   (creates a MIDI file)
+
+using "../instrument.config";
+using "../chords/default.chords";
+using "../lua/mods/guitarStroke.lua";
+
+tempo: 100;
+
+-- One guitar voicing for every chord, written in degrees.
+-- (F: f,, c, f, a, c f   E: e,, b,, e, g#, b, e)
+stroke = <I,, V,, I, III, V, I>;
+
+[
+instrument: guitar;
+{
+    -- fast strokes: 1/64 quarter between two strings
+    /mod: guitarStroke _value=64/
+    -- Degrees can be used in any voice, not only in templates.
+    -- /chord/ sets the chord they refer to.
+    /chord: "A-"/ >"stroke"4 & & & | /chord: "G"/ >"stroke"4 & & & |
+    /chord: "F"/  >"stroke"4 & & & | /chord: "E"/ >"stroke"4 & & & |
+
+    -- slower: 1/8 quarter between two strings
+    /modval: guitarStroke _value=8/
+    /chord: "A-"/ >"stroke"2 & | /chord: "G"/ >"stroke"2 & |
+    /chord: "F"/  >"stroke"2 & | /chord: "E"/ >"stroke"2 & |
+
+    -- even slower for the last chord
+    /modval: guitarStroke _value=3/
+    /chord: "A-"/ >"stroke"1 |
+}
+]
