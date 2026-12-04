@@ -1,0 +1,76 @@
+-- 21 DRUM RUDIMENTS AND FILL
+--
+-- A drum groove with fills. The fills are played with drum rudiments.
+--
+-- Manual: https://www.werckme.org/manual#drumrudiments
+--         https://www.werckme.org/manual#fill
+--
+-- play it:    sheetp 21_drum_rudiments_and_fill.sheet
+-- compile it: sheetc 21_drum_rudiments_and_fill.sheet   (creates a MIDI file)
+
+using "../instrument.config";
+using "../chords/default.chords";
+using "../pitchmaps/defaultMIDI.pitchmap";
+using "../lua/mods/drumRudiments.lua";
+
+tempo: 110;
+
+[
+template: groove;
+instrument: drums;
+{
+    h8 h h h h h h h |
+}
+{
+    o4 x o x |
+}
+]
+
+-- Drum rudiments are the basic sticking patterns of a drummer.
+-- The tag names the rudiment, the chord gives the drums for the right and
+-- the left hand, the duration of the chord is the duration of the rudiment:
+--   "2x paradiddle"@<"hto" "mto">2   two paradiddles (R L R R  L R L L), R on the high, L on the middle tom
+[
+template: fill.short;
+instrument: drums;
+{
+    /mod: drumRudiments/
+    r2 "2x paradiddle"@<"hto" "mto">2 |
+}
+]
+
+-- with more than two drums the rudiment wanders over them
+[
+template: fill.long;
+instrument: drums;
+{
+    /mod: drumRudiments/
+    "2x paradiddle"@<x "hto" "mto" "lto">2 "sixStrokeRoll"@<x "lto">4 "flam"@<x x>4 |
+}
+]
+
+[
+template: crash;
+instrument: drums;
+{
+    "cy"1 |
+}
+]
+
+[
+type: accomp;
+{
+    /template: groove/
+    C | C | C |
+    -- played together with the groove
+    /fill: fill.short/
+    C |
+    /fill: crash/
+    C | C | C |
+    -- replaces the groove for one bar
+    /fill: fill.long _replace="groove"/
+    C |
+    /fill: crash/
+    C | C |
+}
+]
