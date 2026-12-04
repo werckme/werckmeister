@@ -259,6 +259,8 @@ Werckmeister knows two types of comments:
 ```
 
 ## Tracks and Voices
+see: <https://www.werckme.org/editor?wid=tutorial-02-tracks-and-voices>
+
 
 A track in Werckmeister has exactly the same meaning as it has in a MIDI file.
 It is related to an instrument and contains events.
@@ -457,6 +459,8 @@ instrumentConf: myFarfisa volume 80 pan 20;
 ```
 
 ### Tempo
+see: <https://www.werckme.org/editor?wid=tutorial-05-time-signatures-and-tempo>
+
 To set the tempo of your piece, write `tempo: aNumber`.
 
 
@@ -521,6 +525,8 @@ tempo: 120;
 
 
 ### Time Signatures
+see: <https://www.werckme.org/editor?wid=tutorial-05-time-signatures-and-tempo>
+
 The time signature 4/4 by default.
 If you want to setup a different time signature than the default, you can achieve this by using the signature [meta event](#meta-events).
 With this you are able to setup different time signatures during a piece.
@@ -539,6 +545,8 @@ With this you are able to setup different time signatures during a piece.
 key signatures are not supported.
 
 ## Write Melodies
+see: <https://www.werckme.org/editor?wid=tutorial-01-a-simple-melody>
+
 ### Notes
 The syntax is loosely inspired by the [lilypond](http://lilypond.org) notation syntax. A note is just a letter followed by a number for its duration.
 
@@ -624,6 +632,8 @@ c2. c4 | c2~ c4 c
 ```
 
 ### Tuplets
+see: <https://www.werckme.org/editor?wid=tutorial-06-tuplets>
+
 
 To write tuplets of any kind you just have to write notes enclosed by parentheses followed by a duration value. For example: `(c c c)4`.
 These three notes will now be played in the time of one quarter.
@@ -649,6 +659,8 @@ b2 ((b c#' c#' b d')  (f' a a bb c')  (e' a' bb' f' c' g))2
 ```
 
 ### Repeats
+see: <https://www.werckme.org/editor?wid=tutorial-03-repeats>
+
 #### Measure repeat
 ```language=Werckmeister,type=single,tempo=200
 c4 d e f | % | % |
@@ -679,6 +691,8 @@ c4 d e f :(x3)|: g a b ab :(x4)| c'1
 ```
 
 #### Volta
+see: <https://www.werckme.org/editor?wid=tutorial-04-volta>
+
 ```language=Werckmeister,type=single,tempo=200
 c4 d e f |^1 g a b ab :|^2 c'1
 ```
@@ -688,6 +702,8 @@ c2 d2 |^1 c#2 d# :|^2 e2 f2 :|^3 c#'2 d#'2 | c'2 d'2 | c,,2 d,, :|
 ```
 
 ##### Mark/Jump
+see: <https://www.werckme.org/editor?wid=tutorial-16-mark-and-jump>
+
 For more complex musical navigation you can use the [mark](#mark)/[jump](#jump) commands.
 In combination with its ignore argument you are able to implement - for example - a coda:
 ```language=Werckmeister,type=single,tempo=200
@@ -706,6 +722,8 @@ c'1 |
 > To prevent huge MIDI files, a single jump can be performed at most 200 times.
 
 ## Write for drums
+see: <https://www.werckme.org/editor?wid=tutorial-07-drums>
+
 ### Pitchmaps
 With pitchmaps you are able to define own note symbols. This is useful especially for drum notes.<br>
 Create a text file with the extension `.pitchmap` and define your note symbols like that:
@@ -738,6 +756,8 @@ Since a delimited string like "bd" is harder to read than a single character, th
 * predefined events can **not** be overwritten in a pitchmap
 
 ## Conduction Rules
+see: <https://www.werckme.org/editor?wid=tutorial-08-conduction-rules>
+
 ### The Problem
 A score document contains basically two informations:
 * what notes to play
@@ -832,6 +852,8 @@ Find the full example [here](https://www.werckme.org/editor?wid=conductor16thHig
 
 
 ## Accomp My Melodies
+see: <https://www.werckme.org/editor?wid=tutorial-09-accompaniment>
+
 
 Imagine you give your bass player some chords, and he or she asks you how to play these.
 <br>You would say something like: play the 1st degree on the first beat and the 5th degree on the fourth beat. 
@@ -918,6 +940,8 @@ C E | F | G C |
 Durations like `C4` or `C2` are not supported.
 
 ## Chords
+see: <https://www.werckme.org/editor?wid=tutorial-10-chords>
+
 Since there are no standardized chord symbol rules you need to define your own chord symbols and their meanings.
 You do that by writing a `.chords` file. 
 Here you can define your chord symbols, with its degrees and its semitones.
@@ -976,6 +1000,8 @@ type: accomp;
 ## Advanced techniques
 
 ## Phrases
+see: <https://www.werckme.org/editor?wid=tutorial-11-phrases>
+
 A phrase is a sequence of events, you can use arbitary in your piece. 
 
 **Define a phrase**
@@ -1048,6 +1074,8 @@ instrument: piano;
 ```
 
 ## Mods
+see: <https://www.werckme.org/editor?wid=tutorial-14-own-mod>
+
 If you want do write your own modification you need to:
 * create a lua file
 * define parameters
@@ -1252,6 +1280,8 @@ You have two options to apply a mod:
 * apply to an instrument
 
 #### apply to a voice
+see: <https://www.werckme.org/editor?wid=tutorial-12-mods>
+
 Use the mod command with the mod name. The mod name is also the [file](#create-a-lua-file) name of the lua script.
 **syntax**
 ```
@@ -1391,6 +1421,8 @@ Represents a MIDI input device.
 - `id` (number): Device identifier
 
 ## Event Tags
+see: <https://www.werckme.org/editor?wid=tutorial-15-tags>
+
 You can add additional annotations to an event in werckmeister. These informations can be used in [conduction rules](#conduction-rules) or [modifications](#mods).
 
 **syntax**
@@ -1413,6 +1445,8 @@ withTag(myTag) {
 
 
 ## Voicing Strategies
+see: <https://www.werckme.org/editor?wid=tutorial-17-voicing-strategies>
+
 A voicing strategy decides how the degrees of a chord are arranged, for example which octave each note gets.
 Use `voicingStrategy` in a template or in an instrument config.
 
@@ -1454,6 +1488,8 @@ instrumentConf: piano
 ```
 
 ### Write Your Own Voicing Strategy
+see: <https://www.werckme.org/editor?wid=tutorial-18-own-voicing-strategy>
+
 A voicing strategy is a lua file with a `solve` function. Like for [mods](#mods):
 * the name of the lua file is the name of the strategy
 * parameters are defined in a global `parameters` table (see [Define Mod Parameters](#define-mod-parameters))
@@ -2251,6 +2287,8 @@ Changes an argument value of a mod.
  -- some music ... 
  /modval: arpeggio _direction="down"/ -- change mod value 
  ```
+
+ see: <https://www.werckme.org/editor?wid=tutorial-13-modval>
 <br><br><br>
 
 ### `pan`
