@@ -1451,10 +1451,13 @@ A voicing strategy decides how the degrees of a chord are arranged, for example 
 Use `voicingStrategy` in a template or in an instrument config.
 
 These strategies come with Werckmeister, see the `lua/voicings` folder:
-* [simple](#simple)
-* [voicelead](#voicelead)
-* [inversion](#inversion)
-* [guitar](#guitar)
+
+| strategy | description |
+|:--- |:--- |
+| [simple](#simple) | no rearrangement, the chord as written |
+| [voicelead](#voicelead) | smallest possible movement from the previous chord (voice leading) |
+| [inversion](#inversion) | the lowest note moves one octave up |
+| [guitar](#guitar) | spread like a chord grip on a guitar |
 
 ```
 using "lua/voicings/voicelead.lua";
