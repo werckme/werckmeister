@@ -1,0 +1,36 @@
+-- 20 EXECUTE FUNCTION
+--
+-- Chords with fast scale runs in between.
+-- The runs are not written by hand, a lua function creates them, see run.lua.
+--
+-- Manual: https://www.werckme.org/manual#the-execute-function
+--
+-- play it:    sheetp 20_execute_function.sheet
+-- compile it: sheetc 20_execute_function.sheet   (creates a MIDI file)
+
+using "../instrument.config";
+using "./run.lua";
+
+tempo: 90;
+
+[
+instrument: piano;
+{ -- right hand
+    -- /call: plays the created events from here on, the voice itself goes on:
+    -- rests make room for the run
+    /call: run _from="c" _to="c''" _duration=2/
+    r2 <e' g' c''>2 |
+    /call: run _from="c''" _to="f" _duration=2/
+    r2 <f' a' c''>2 |
+    /call: run _from="d" _to="d''" _duration=2/
+    r2 <d' g' b'>2 |
+    /call: run _from="g''" _to="g" _duration=2 _scale="chromatic"/
+    r2 <e' g' c''>2 |
+    /call: run _from="g" _to="g''" _duration=4 _key="g"/
+    r1 |
+    <e' g' c'' e''>1 |
+}
+{ -- left hand
+    c,1 | f, | g, | c, | g, | c, |
+}
+]

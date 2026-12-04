@@ -1326,6 +1326,9 @@ end
 }
 ]
 ```
+
+The created events are played one after another, starting at the position of the `call` command. The voice itself is not moved: following events of the voice are played at the same time, use rests to make room for the created events.
+
 See [Example](https://www.werckme.org/editor?wid=lua-event-functions-example).
 
 ## Performer Script
