@@ -14,7 +14,7 @@ namespace compiler
     /// -- some music ... \n
     /// /modval: arpeggio _direction="down"/ -- change mod value \n
     /// ```
-    /// see: <https://www.werckme.org/editor?wid=tutorial-13-modval>
+    /// see: &lt;https://www.werckme.org/editor?wid=tutorial-13-modval&gt;
     /// </command>    
     /// <param name="mod" position="0" type="text">The name of the modification to adjust. This is the only "unique" parameter for this command. All further parameters are specific to its related modification.</param>
     class ModVal : public ACommand
