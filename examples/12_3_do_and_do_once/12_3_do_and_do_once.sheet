@@ -1,0 +1,46 @@
+-- 12.3 DO AND DO ONCE
+--
+-- The boogie line from 12, with changing mods.
+--
+-- Manual: https://www.werckme.org/manual#do
+--         https://www.werckme.org/manual#doonce
+--
+-- play it:    sheetp 12_3_do_and_do_once.sheet
+-- compile it: sheetc 12_3_do_and_do_once.sheet   (creates a MIDI file)
+
+using "../instrument.config";
+using "../lua/mods/swing.lua";
+using "../lua/mods/staccato.lua";
+using "../lua/mods/guitarStroke.lua";
+
+tempo: 130;
+
+lineC = c,8 e, g, a, bb, a, g, e,;
+lineF = f,8 a, c d eb d c a,;
+compC = r4 <e g bb> r <e g bb>;
+compF = r4 <eb f a> r <eb f a>;
+
+[
+instrument: piano;
+{ -- left hand
+    -- every /mod: adds a further mod, /do: replaces the previous /do:
+    /do: swing _offset=67/
+    >"lineC"1 | >"lineF"1 |
+    -- replaces swing: straight and short
+    /do: staccato/
+    >"lineC"1 | >"lineC"1 |
+    -- added to staccato: swung and short
+    /mod: swing _offset=67/
+    >"lineF"1 | >"lineC"1 |
+    /doOnce: guitarStroke _value=16/
+    <c, g,>1 |
+}
+{ -- right hand
+    /do: staccato/
+    >"compC"1 | >"compF"1 | >"compC"1 | >"compC"1 | >"compF"1 | >"compC"1 |
+    -- /doOnce: replaces the /do: for the next event only:
+    -- the last chord is rolled instead of played short
+    /doOnce: guitarStroke _value=16/
+    <e g bb>1 |
+}
+]

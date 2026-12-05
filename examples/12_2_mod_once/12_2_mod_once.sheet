@@ -1,0 +1,29 @@
+-- 12.2 MOD ONCE
+--
+-- A cadence, some chords are rolled (arpeggiando).
+--
+-- Manual: https://www.werckme.org/manual#modonce
+--
+-- play it:    sheetp 12_2_mod_once.sheet
+-- compile it: sheetc 12_2_mod_once.sheet   (creates a MIDI file)
+
+using "../instrument.config";
+using "../lua/mods/guitarStroke.lua";
+
+tempo: 70;
+
+[
+instrument: piano;
+{ -- right hand
+    <e' g' c''>2 <f' a' c''> | <d' g' b'>2 <e' g' c''> |
+    -- /mod: changes all following events,
+    -- /modOnce: only the next one: the first chord is rolled, the second not
+    /modOnce: guitarStroke _value=16/
+    <c' f' a'>2 <d' f' g' b'> |
+    /modOnce: guitarStroke _value=16/
+    <c' e' g' c''>1 |
+}
+{ -- left hand
+    c2 f, | g, c | f, g, | c,1 |
+}
+]
