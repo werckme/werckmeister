@@ -15,8 +15,9 @@ namespace compiler
         {
             return;
         }
-        const auto &ev = events.front();
-        if (ev.duration == 0)
+        // copy: events.push_back below may reallocate and invalidate a reference into events
+        const auto duration = events.front().duration;
+        if (duration == 0)
         {
             return;
         }
@@ -28,8 +29,8 @@ namespace compiler
             e = 0.5;
         }
         double c = e - b;
-        double d = static_cast<double>(ev.duration);
-        for (double t = 0; t < ev.duration; t += static_cast<double>(1.0_N64))
+        double d = static_cast<double>(duration);
+        for (double t = 0; t < duration; t += static_cast<double>(1.0_N64))
         {
             double x = c * t / d + b;
             documentModel::Event pitchBendEvent;
@@ -41,7 +42,7 @@ namespace compiler
         documentModel::Event finalResetPitchBend;
         finalResetPitchBend.type = documentModel::Event::PitchBend;
         finalResetPitchBend.pitchBendValue = 0.5;
-        finalResetPitchBend.offset = ev.duration + 1;
+        finalResetPitchBend.offset = duration + 1;
         events.push_back(finalResetPitchBend);
     }
 

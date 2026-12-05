@@ -43,8 +43,10 @@ def get_args_from_tags(test_tags: list) -> None:
     return args
 
 def execute_postprocess_script(name, testdata: dict):
-    from importlib.machinery import SourceFileLoader
-    lib = SourceFileLoader(name, f"./postprocess_scripts/{name}.py").load_module()
+    import importlib.util
+    spec = importlib.util.spec_from_file_location(name, f"./postprocess_scripts/{name}.py")
+    lib = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(lib)
     lib.execute(testdata)
 
 def postprocess(testdata: dict, test_tags: list[str]) -> None:
