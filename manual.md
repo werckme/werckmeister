@@ -2731,7 +2731,7 @@ instrumentDef:piano  MyDevice  _ch=0 _pc=0;
 [
 instrument: piano;
 {
-   /modOn: slide _forTag=slide _numNotes=-4 _duration=0.25/
+   /mod: slide _forTag=slide _numNotes="-4" _duration=0.25/
    -- only the `d` will be performed slide. 
    c "slide"@d e f
 }

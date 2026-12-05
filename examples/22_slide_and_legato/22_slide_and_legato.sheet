@@ -1,0 +1,62 @@
+-- 22 SLIDE AND LEGATO
+--
+-- "Amazing Grace", the melody is played legato, some notes with a slide.
+--
+-- Manual: https://www.werckme.org/manual#slide
+--         https://www.werckme.org/manual#legato
+--
+-- play it:    sheetp 22_slide_and_legato.sheet
+-- compile it: sheetc 22_slide_and_legato.sheet   (creates a MIDI file)
+
+using "../instrument.config";
+using "../lua/mods/slide.lua";
+using "../lua/mods/legato.lua";
+
+tempo: 80;
+
+[
+instrument: lead;
+{
+    -- legato makes the notes a bit longer, so that they are connected with the next one,
+    -- here only for the notes tagged with "leg", like a slur in sheet music
+    /mod: legato _forTag=leg _amount=20/
+    -- the notes tagged with "slide" start with 2 chromatic notes from below
+    -- (negative values need quotes)
+    /mod: slide _forTag=slide _numNotes="-2" _duration=0.25/
+    /signature: 1 4/
+    d4 |
+    /signature: 3 4/
+    /beginTag: leg/
+    g2 b8 g | b2 a4 | g2 e4 |
+    /endTag: leg/
+    d2 d4 |
+    /beginTag: leg/
+    g2 b8 g | b2 a4 |
+    /endTag: leg/
+    "slide"@d'2.~ | d'2 b4 |
+    /beginTag: leg/
+    "slide"@d'2 b8 g | b2 a4 | g2 e4 |
+    /endTag: leg/
+    d2 d4 |
+    /beginTag: leg/
+    g2 b8 g | b2 a4 |
+    /endTag: leg/
+    "slide"@g2.~ |
+    /signature: 2 4/
+    g2 |
+}
+]
+
+[
+instrument: piano;
+{
+    /signature: 1 4/
+    r4 |
+    /signature: 3 4/
+    \p
+    <g, b, d>2. | & | <g, c e> | <g, b, d> | & | & | <f#, a, d> | & |
+    <g, b, d> | <g, b, f> | <g, c e> | <g, b, d> | & | <f#, a, d> | <g, b, d> |
+    /signature: 2 4/
+    <g, b, d>2 |
+}
+]

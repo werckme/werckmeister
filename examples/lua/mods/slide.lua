@@ -9,7 +9,7 @@
 --[\n
 --instrument: piano;\n
 --{\n
---   /modOn: slide _forTag=slide _numNotes=-4 _duration=0.25/\n
+--   /mod: slide _forTag=slide _numNotes="-4" _duration=0.25/\n
 --   -- only the `d` will be performed slide. \n
 --   c "slide"@d e f\n
 --}\n
