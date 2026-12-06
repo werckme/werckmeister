@@ -18,7 +18,7 @@ _acceptedEventTypes = ['note_on', 'note_off', 'control_change', 'sysex', 'cue_ma
 
 fticks_2_seconds = None
 
-def createKey(trackIdx, event, absTicks, cc_counter: map):
+def createKey(trackIdx, event, absTicks, event_counter: map):
     if event.type == 'pitchwheel':
         return (event.type, fticks_2_seconds(absTicks), event.pitch)
     if event.type == 'cue_marker':
@@ -27,15 +27,16 @@ def createKey(trackIdx, event, absTicks, cc_counter: map):
         return (event.type, tuple(event.data), fticks_2_seconds(absTicks))
     if event.type == 'control_change':
         key = (event.type, event.channel, event.control, event.value, fticks_2_seconds(absTicks))
-        if key in cc_counter:
-            cc_counter[key] = cc_counter[key] + 1
-        else:
-            cc_counter[key] = 0
-        return key + (cc_counter[key],)
-    return (event.type, event.channel, event.note, event.velocity, fticks_2_seconds(absTicks))
+    else:
+        key = (event.type, event.channel, event.note, event.velocity, fticks_2_seconds(absTicks))
+    if key in event_counter:
+        event_counter[key] = event_counter[key] + 1
+    else:
+        event_counter[key] = 0
+    return key + (event_counter[key],)
 
-def addEvent(trackIdx, container, event, absTicks, cc_counter: map):
-    key = createKey(trackIdx, event, absTicks, cc_counter)
+def addEvent(trackIdx, container, event, absTicks, event_counter: map):
+    key = createKey(trackIdx, event, absTicks, event_counter)
     if key in container:
         raise RuntimeError("event(%s, time=%f) duplicate" % (str(event), fticks_2_seconds(absTicks)))
     container.add(key)
@@ -104,19 +105,19 @@ def compare(file1, file2, test_tags):
         raise RuntimeError("ticks per beat dosen't match")
     fticks_2_seconds = lambda ticks:  60.0 * ticks / (_tempo * midi_a.ticks_per_beat)
 
-    cc_counter_file_a = {}
+    event_counter_file_a = {}
     for trackIdx, event, absTicks in get_events(midi_a):
-        addEvent(trackIdx, events_a, event, absTicks, cc_counter_file_a)
-    cc_counter_file_b = {}
+        addEvent(trackIdx, events_a, event, absTicks, event_counter_file_a)
+    event_counter_file_b = {}
     eventindex = 0
     for trackIdx, event, absTicks in get_events(midi_b):
-        key = createKey(trackIdx, event, absTicks, cc_counter_file_b)
+        key = createKey(trackIdx, event, absTicks, event_counter_file_b)
         if key in events_a:
             events_a.remove(key)
         else:
             try:
                 neighborTrackIdx, neighbourEvent, neighbourAbsTicks = list(get_events(midi_a))[eventindex]
-                neighbourKey=createKey(neighborTrackIdx, neighbourEvent, neighbourAbsTicks, cc_counter_file_b)
+                neighbourKey=createKey(neighborTrackIdx, neighbourEvent, neighbourAbsTicks, event_counter_file_b)
                 if  is_same_event_except_for_time(event, neighbourEvent):
                     timediff = abs(fticks_2_seconds(neighbourAbsTicks) - fticks_2_seconds(absTicks))
                     if (timediff > MAX_TIME_DIFF):
