@@ -200,7 +200,18 @@ namespace compiler
 
 	void EventInformationServer::visit(IContext*, const documentModel::Event& ev)
 	{
+		originalDocumentEvent = std::make_unique<documentModel::Event>(ev);
 		lastDocumentEvent = std::make_unique<documentModel::Event>(ev);
+	}
+
+	void EventInformationServer::visitProcessedEvent(const documentModel::Event& processed)
+	{
+		if (!originalDocumentEvent)
+		{
+			return;
+		}
+		lastDocumentEvent = std::make_unique<documentModel::Event>(*originalDocumentEvent);
+		lastDocumentEvent->tags.insert(processed.tags.begin(), processed.tags.end());
 	}
 
 	void EventInformationServer::beginRenderPitch(const documentModel::PitchDef &pitch)

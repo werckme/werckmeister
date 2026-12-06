@@ -271,6 +271,8 @@ namespace compiler
 	void SheetEventRenderer::_renderEventPitches(const Event &ev)
 	{
 		auto ctx = context();
+		// context and instrument mods have been performed at this point
+		compilerVisitor_->visitProcessedEvent(ev);
 		ctx->seek(ev.offset);
 		const auto &pitches = ev.pitches;
 		auto duration = ev.duration;

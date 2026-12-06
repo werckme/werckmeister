@@ -1,0 +1,3 @@
+withTag(mute) {
+    velocity = 0;
+}
