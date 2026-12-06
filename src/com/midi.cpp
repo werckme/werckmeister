@@ -127,7 +127,7 @@ namespace com
 
 		Ticks Event::relDelta(Ticks deltaOffset) const
 		{
-			return absPosition() - deltaOffset;
+			return ::nearbyint(absPosition()) - ::nearbyint(deltaOffset);
 		}
 
 		Channel Event::channel() const
@@ -220,7 +220,7 @@ namespace com
 			{
 				FM_THROW(com::Exception, "write: buffer to small");
 			}
-			MidiLong relOff = (MidiLong)::nearbyint(relDelta(deltaOffset));
+			MidiLong relOff = (MidiLong)relDelta(deltaOffset);
 			size_t c = variableLengthWrite(relOff, bytes, maxByteSize);
 			writePayload(&bytes[c], maxByteSize - c);
 			return length;
@@ -322,7 +322,7 @@ namespace com
 		}
 		size_t Event::byteSize(Ticks deltaOffset) const
 		{
-			return variableLengthRequiredSize(relDelta(deltaOffset)) + payloadSize();
+			return variableLengthRequiredSize((MidiLong)relDelta(deltaOffset)) + payloadSize();
 		}
 		Event Event::CCPan(Channel channel, Byte val)
 		{
