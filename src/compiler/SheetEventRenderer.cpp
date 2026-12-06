@@ -223,7 +223,6 @@ namespace compiler
 
 	void SheetEventRenderer::_renderEvent(const Event &_ev)
 	{
-		originalEvent_ = _ev;
 		Event ev = _ev;
 		auto meta = ctx_->voiceMetaData();
 		auto tmpExpression = meta->expression;
@@ -273,7 +272,7 @@ namespace compiler
 	{
 		auto ctx = context();
 		// context and instrument mods have been performed at this point
-		compilerVisitor_->visitProcessedEvent(originalEvent_, ev);
+		compilerVisitor_->visitProcessedEvent(ev);
 		ctx->seek(ev.offset);
 		const auto &pitches = ev.pitches;
 		auto duration = ev.duration;

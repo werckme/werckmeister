@@ -42,7 +42,6 @@ namespace compiler
         ICompilerVisitorPtr compilerVisitor_;
         com::ILoggerPtr logger_;
         IDefinitionsServerPtr definitionServer_;
-        documentModel::Event originalEvent_;
         void renderPhraseImpl(const documentModel::Event &phraseEvent, PhraseNames &phraseNamesCallStack);
     };
 }
