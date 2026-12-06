@@ -11,7 +11,7 @@ namespace compiler
         virtual void endCompile() override {}
         virtual void visitInstrument(const com::String &, const com::String) override {};
         virtual void visit(IContext *, const documentModel::Event &) override {}
-        virtual void visitModifiedEvent(const documentModel::Event &, const documentModel::Event &) override {}
+        virtual void visitProcessedEvent(const documentModel::Event &, const documentModel::Event &) override {}
         virtual void visit(IContext *, const com::midi::Event &, IContext::TrackId) override {}
         virtual void beginRenderPitch(const documentModel::PitchDef &) override {}
         virtual void endRenderPitch() override {}

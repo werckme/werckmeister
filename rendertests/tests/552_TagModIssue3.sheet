@@ -1,0 +1,13 @@
+using "./552TagModIssue3.lua";
+using "./552_TagModIssue.conductions";
+
+device: MyDevice _isType=midi _useDevice="FLUID";
+instrumentDef: lead MyDevice _ch=0 _pc=0;
+
+[
+instrument: lead;
+{
+    /mod: 552TagModIssue3/
+    c d e f
+}
+]

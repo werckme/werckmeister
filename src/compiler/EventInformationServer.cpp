@@ -203,10 +203,10 @@ namespace compiler
 		lastDocumentEvent = std::make_unique<documentModel::Event>(ev);
 	}
 
-	void EventInformationServer::visitModifiedEvent(const documentModel::Event& original, const documentModel::Event& modified)
+	void EventInformationServer::visitProcessedEvent(const documentModel::Event& original, const documentModel::Event& processed)
 	{
 		lastDocumentEvent = std::make_unique<documentModel::Event>(original);
-		lastDocumentEvent->tags.insert(modified.tags.begin(), modified.tags.end());
+		lastDocumentEvent->tags.insert(processed.tags.begin(), processed.tags.end());
 	}
 
 	void EventInformationServer::beginRenderPitch(const documentModel::PitchDef &pitch)
