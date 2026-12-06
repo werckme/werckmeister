@@ -272,10 +272,7 @@ namespace compiler
 	void SheetEventRenderer::_renderEventPitches(const Event &ev)
 	{
 		auto ctx = context();
-		// tags added by modifications have to be known before the midi events are created
-		Event visitedEvent = currentEvent_;
-		visitedEvent.tags.insert(ev.tags.begin(), ev.tags.end());
-		compilerVisitor_->visit(ctx.get(), visitedEvent);
+		compilerVisitor_->visitModifiedEvent(currentEvent_, ev);
 		ctx->seek(ev.offset);
 		const auto &pitches = ev.pitches;
 		auto duration = ev.duration;

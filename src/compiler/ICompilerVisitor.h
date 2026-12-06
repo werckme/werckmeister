@@ -25,6 +25,7 @@ namespace compiler
         virtual void endCompile() = 0;
         virtual void visitInstrument(const com::String &uname, const com::String instrumentSectionName = com::String()) = 0;
         virtual void visit(IContext *context, const documentModel::Event &ev) = 0;
+        virtual void visitModifiedEvent(const documentModel::Event &original, const documentModel::Event &modified) = 0;
         virtual void beginRenderPitch(const documentModel::PitchDef &pitch) = 0;
         virtual void endRenderPitch() = 0;
         virtual void visit(IContext *context, const com::midi::Event &ev, IContext::TrackId trackId) = 0;
