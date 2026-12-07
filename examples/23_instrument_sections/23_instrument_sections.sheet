@@ -1,0 +1,47 @@
+-- 23 INSTRUMENT SECTIONS
+--
+-- "In the Hall of the Mountain King" (Edvard Grieg), the theme
+--
+-- Manual: https://www.werckme.org/manual#instrumentsection
+--         https://www.werckme.org/manual#apply-to-an-instrument
+--
+-- play it:    sheetp 23_instrument_sections.sheet
+-- compile it: sheetc 23_instrument_sections.sheet   (creates a MIDI file)
+
+using "../instrument.config";
+using "../lua/mods/staccato.lua";
+-- has to be a separate file: instrumentConf does not find the instruments
+-- of a used file, if it is written directly in the sheet
+using "./orchestra.config";
+
+tempo: 130;
+
+[
+instrument: low;
+{
+    \p
+    b,,8 c#, d, e, f#, d, f#,4 | f,8 c#, f,4 e,8 c, e,4 |
+    b,,8 c#, d, e, f#, d, f#, b, | a, f#, d, f#, a,2 |
+}
+]
+
+[
+instrument: tutti;
+{
+    =4= |
+    \f
+    b8 c#' d' e' f#' d' f#'4 | f'8 c#' f'4 e'8 c' e'4 |
+    b8 c#' d' e' f#' d' f#' b' | a' f#' d' f#' a'2 |
+    b'4 r2. |
+}
+]
+
+[
+instrument: bass;
+{
+    =4= |
+    \f
+    b,,4 f#, b,, f#, | c#, f, c, e, | b,, f#, b,, f#, | d, a, d, a, |
+    b,, r2. |
+}
+]
