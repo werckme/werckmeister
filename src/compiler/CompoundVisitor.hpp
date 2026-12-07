@@ -28,6 +28,10 @@ namespace compiler
         {
             visitor1->visit(context, ev);
         }
+        virtual void visitProcessedEvent(const documentModel::Event &processed) override 
+        {
+            visitor1->visitProcessedEvent(processed);
+        }
         virtual void visit(IContext *context, const com::midi::Event &ev, IContext::TrackId trackId) override 
         {
             visitor1->visit(context, ev, trackId);
@@ -112,6 +116,11 @@ namespace compiler
         {
             visitor1->visit(context, ev);
             TBase::visit(context, ev);
+        }
+        virtual void visitProcessedEvent(const documentModel::Event& processed) override
+        {
+            visitor1->visitProcessedEvent(processed);
+            TBase::visitProcessedEvent(processed);
         }
         virtual void visit(IContext* context, const com::midi::Event& ev, IContext::TrackId trackId) override
         {

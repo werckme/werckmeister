@@ -12,7 +12,7 @@ namespace compiler
 		modifications.push_back(mod);
 	}
 
-	void AInstrumentDef::forEachModification(IContext *ctx, ModAction action)
+	void AInstrumentDef::forEachModification(IContext *, ModAction action)
 	{
 		for(auto mod : modifications)
 		{
