@@ -11,6 +11,11 @@
 #define ARG_BEGIN "begin"
 #define ARG_END "end"
 
+namespace
+{
+   const char* modeHelpText =  "mode: normal | musicXml | json | validate | debugSymbols. In JSON mode the input and output will be implemented using JSON strings. The input JSON has to be Base64 encoded. \n\tValidate mode checks for errors and returns the validation result as json object.";
+}
+
 void CompilerProgramOptions::parseProgrammArgs(size_t argc, const char **argv)
 {
     namespace po = boost::program_options;
@@ -18,8 +23,7 @@ void CompilerProgramOptions::parseProgrammArgs(size_t argc, const char **argv)
     (ARG_HELP, "produce help message")
     (ARG_INPUT, po::value<std::string>(), "input file")
     (ARG_OUTPUT, po::value<std::string>(), "output file")
-    (ARG_MODE, po::value<std::string>(), "mode: normal | json | validate | debugSymbols; in JSON mode the input and output will be implemented using JSON strings. The input JSON has to be Base64 encoded. \
-Validate mode checks for errors and returns the validation result as json object.")
+    (ARG_MODE, po::value<std::string>(), modeHelpText)
     (ARG_NOMETA, "dosen't render midi meta events like track name or tempo")
     (ARG_VERSION, "prints the werckmeister version")
     (ARG_VERBOSE, "prints further informations to the output")
@@ -85,6 +89,17 @@ bool CompilerProgramOptions::isJsonModeSet() const
     }
     return variables[ARG_MODE].as<std::string>() == "json";
 }
+
+bool CompilerProgramOptions::isMusicXmlMode() const
+{
+    if (variables.count(ARG_MODE) == 0)
+    {
+        return false;
+    }
+    return variables[ARG_MODE].as<std::string>() == "musicXml";
+  
+}
+
 
 bool CompilerProgramOptions::isJsonDocInfoMode() const
 {

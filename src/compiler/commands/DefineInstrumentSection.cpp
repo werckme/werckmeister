@@ -11,6 +11,10 @@ namespace compiler
             FM_THROW(Exception, "missing instruments for this section");
         }
         auto midiContext = getMidiContext(context);
+        if (midiContext == nullptr)
+        {
+            return;
+        }
         auto name = parameters[argumentNames.InstrumentSection.WithName].value<com::String>();
         midiContext->defineInstrumentSection(name, sectionInstruments);
     }

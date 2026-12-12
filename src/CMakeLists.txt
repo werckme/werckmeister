@@ -36,6 +36,7 @@ SET (SRC_FETZER_LIB
     parser/valueParser.cpp
     compiler/context/MidiContext.cpp
     compiler/context/AContext.cpp
+    compiler/context/MusicXmlContext.cpp
     compiler/Preprocessor.cpp
     compiler/SheetEventRenderer.cpp
     compiler/spielanweisung/ASpielanweisung.cpp

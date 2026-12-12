@@ -26,6 +26,10 @@ namespace compiler
     void DefineMidiInstrument::execute(IContextPtr context)
     {
         auto midiContext = getMidiContext(context);
+        if (midiContext == nullptr)
+        {
+            return;
+        }
         auto name = parameters[argumentNames.InstrumentDef.WithName].value<com::String>();
         auto deviceName = parameters[argumentNames.InstrumentDef.OnDevice].value<com::String>();
         auto ch = parameters[argumentNames.InstrumentDef.Ch].value<int>();

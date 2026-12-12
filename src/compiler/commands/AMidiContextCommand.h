@@ -12,10 +12,6 @@ namespace compiler
         virtual MidiContext *getMidiContext(IContextPtr context) const
         {
             auto midiContext = dynamic_cast<MidiContext *>(context.get());
-            if (midiContext == nullptr)
-            {
-                FM_THROW(Exception, "failed to get midi context");
-            }
             return midiContext;
         }
     };

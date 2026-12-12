@@ -6,6 +6,10 @@ namespace compiler
     void SelectMidiSound::execute(IContextPtr context)
     {
         auto *midiContext = getMidiContext(context);
+        if (midiContext == nullptr)
+        {
+            return;
+        }
         auto pc = parameters[argumentNames.SelectMidiSound.PC].value<int>();
         auto bankLsb = parameters[argumentNames.SelectMidiSound.BankLsb].value<int>();
         auto bankMsb = parameters[argumentNames.SelectMidiSound.BankMsb].value<int>();

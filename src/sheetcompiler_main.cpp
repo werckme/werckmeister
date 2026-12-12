@@ -11,6 +11,7 @@
 #include <compiler/SheetTemplateRenderer.h>
 #include <compiler/Compiler.h>
 #include <compiler/context/MidiContext.h>
+#include <compiler/context/MusicXmlContext.h>
 #include <compiler/Preprocessor.h>
 #include <compiler/EventLogger.h>
 #include <documentModel/Document.h>
@@ -63,7 +64,14 @@ int main(int argc, const char **argv)
 		di::bind<cp::ICompiler>().to<cp::Compiler>().in(di::singleton), 
 		di::bind<cp::ISheetTemplateRenderer>().to<cp::SheetTemplateRenderer>().in(di::singleton), 
 		di::bind<cp::ASheetEventRenderer>().to<cp::SheetEventRenderer>().in(di::singleton), 
-		di::bind<cp::IContext>().to<cp::MidiContext>().in(di::singleton),
+		di::bind<cp::IContext>().to([&](const auto &injector) -> cp::IContextPtr
+		{
+			if (programOptionsPtr->isMusicXmlMode())
+			{
+				return injector.template create<std::shared_ptr<cp::MusicXmlContext>>();
+			}
+			return injector.template create<std::shared_ptr<cp::MidiContext>>();
+		}),
 		di::bind<cp::IPreprocessor>().to<cp::Preprocessor>().in(di::singleton), 
 		di::bind<cp::ISheetNavigator>().to<cp::SheetNavigator>().in(di::singleton), 
 		di::bind<co::IConductionsPerformer>().to<co::ConductionsPerformer>().in(di::singleton), 
