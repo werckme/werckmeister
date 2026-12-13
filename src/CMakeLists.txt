@@ -27,6 +27,7 @@ SET (SRC_FETZER_LIB
     com/tools.cpp
     com/ConsoleLogger.cpp
     com/FileLogger.cpp
+    com/XmlWriter.cpp
     compiler/Compiler.cpp
     parser/chordDefParser.cpp
     parser/sheetParser.cpp
@@ -161,6 +162,7 @@ SET (SRC_FETZER_TESTS
     tests/testhelper.cpp
     tests/test_document.cpp
     tests/test_conduction_parser.cpp
+    tests/test_xml_writer.cpp
 )
 
 ## FMAPP
@@ -217,7 +219,7 @@ if(${BUILD_REHEARSE})
 endif()
 
 if(${BUILD_SHEETC})
-    add_executable(sheetc sheetcompiler_main.cpp SheetCompilerProgram.cpp CompilerProgramOptions.cpp)
+    add_executable(sheetc sheetcompiler_main.cpp SheetCompilerProgram.cpp MusicXmlCompilerProgram.cpp CompilerProgramOptions.cpp)
     target_link_libraries (sheetc ${SHEET_LIBS})
     SET (WM_TARGETS ${WM_TARGETS} sheetc)
 endif()

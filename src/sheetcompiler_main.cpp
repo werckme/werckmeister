@@ -2,6 +2,7 @@
 #include <iostream>
 #include <memory>
 #include "SheetCompilerProgram.h"
+#include "MusicXmlCompilerProgram.h"
 #include <parser/parser.h>
 #include <com/werckmeister.hpp>
 #include <CompilerProgramOptions.h>
@@ -22,6 +23,7 @@
 #include <compiler/DefaultCompilerVisitor.h>
 #include <app/TimelineVisitor.hpp>
 #include <compiler/SheetNavigator.h>
+#include <compiler/MusicXmlSheetNavigator.h>
 #include <conductor/ConductionsPerformer.h>
 #include "FactoryConfig.h"
 #include <compiler/CompoundVisitor.hpp>
@@ -56,7 +58,7 @@ int main(int argc, const char **argv)
 	}
 
 	auto documentPtr = std::make_shared<documentModel::Document>();
-	auto midiFile = com::getWerckmeister().createMidi();
+	auto midiFile = programOptionsPtr->isMusicXmlMode() ? nullptr : com::getWerckmeister().createMidi();
 	bool needTimeline = programOptionsPtr->isJsonModeSet();
 	bool writeWarningsToConsole = !(programOptionsPtr->isJsonModeSet() || programOptionsPtr->isJsonDocInfoMode());
 	auto injector = di::make_injector(
@@ -73,7 +75,14 @@ int main(int argc, const char **argv)
 			return injector.template create<std::shared_ptr<cp::MidiContext>>();
 		}),
 		di::bind<cp::IPreprocessor>().to<cp::Preprocessor>().in(di::singleton), 
-		di::bind<cp::ISheetNavigator>().to<cp::SheetNavigator>().in(di::singleton), 
+		di::bind<cp::ISheetNavigator>().to([&](const auto &injector) -> cp::ISheetNavigatorPtr
+		{
+			if (programOptionsPtr->isMusicXmlMode())
+			{
+				return injector.template create<std::shared_ptr<cp::MusicXmlSheetNavigator>>();
+			}
+			return injector.template create<std::shared_ptr<cp::SheetNavigator>>();
+		}),
 		di::bind<co::IConductionsPerformer>().to<co::ConductionsPerformer>().in(di::singleton), 
 		di::bind<cp::IEventInformationServer>().to<cp::EventInformationServer>().in(di::singleton),
 		di::bind<ICompilerProgramOptions>().to(programOptionsPtr), 
@@ -106,6 +115,12 @@ int main(int argc, const char **argv)
 		}));
 	FactoryConfig factory(injector);
 	factory.init();
+	if (programOptionsPtr->isMusicXmlMode())
+	{
+		auto program = injector.create<MusicXmlCompilerProgram>();
+		program.prepareEnvironment();
+		return program.execute();
+	}
 	auto program = injector.create<SheetCompilerProgram>();
 	program.prepareEnvironment();
 	return program.execute();

@@ -1,0 +1,164 @@
+#include "MusicXmlCompilerProgram.h"
+#include <com/werckmeister.hpp>
+#include <com/common.hpp>
+#include "documentModel/Document.h"
+#include "compiler/Compiler.h"
+#include "parser/parser.h"
+#include "compiler/SheetEventRenderer.h"
+#include <app/os.hpp>
+#include <iostream>
+#include <boost/filesystem.hpp>
+#include <exception>
+#include <com/config.hpp>
+#include <app/JsonStringInputReader.hpp>
+#include <boost/algorithm/string.hpp>
+#include <boost/algorithm/string/join.hpp>
+#include <compiler/error.hpp>
+#include <lua/luaHelper.h>
+#include <iostream>
+
+void MusicXmlCompilerProgram::prepareEnvironment()
+{
+    if (_programOptions->isDebugSet())
+    {
+        _logger->logLevel(com::ILogger::LevelDebug);
+    }
+    else if (_programOptions->isVerboseSet())
+    {
+        _logger->logLevel(com::ILogger::LevelBabble);
+    }
+    prepareSearchPaths();
+    prepareContext();
+    _logger->babble(WMLogLambda(printIntro(log)));
+}
+
+void MusicXmlCompilerProgram::printIntro(std::ostream &os)
+{
+    static bool shown = false;
+    if (shown)
+    {
+        return;
+    }
+    shown = true;
+    os << "\tWERCKMEISTER" << std::endl
+       << "\t(c) Samba Godschynski " << std::endl
+       << "\thttps://www.werckme.org" << std::endl
+       << "\tversion: " << SHEET_VERSION << std::endl
+       << "\tlua version: " << lua::getVersion() << std::endl
+       << "\tMusicXML" << std::endl;
+    
+    const auto& searchPaths = com::getWerckmeister().searchPaths();
+    std::set<com::String> uniquePaths(searchPaths.begin(), searchPaths.end());
+    auto pathIt = uniquePaths.begin();
+    if (pathIt != uniquePaths.end())
+    {
+        os << "\t" << *(pathIt++);
+    }
+    for(; pathIt != uniquePaths.end(); ++pathIt)
+    {
+        os << ":" << *pathIt;
+    }
+    
+}
+
+void MusicXmlCompilerProgram::prepareContext()
+{
+}
+
+void MusicXmlCompilerProgram::compile()
+{
+    auto file = _programOptions->getInput();
+    _logger->babble(WMLogLambda(log << "parsing '" << file << "'"));
+    auto document = _documentParser->parse(file);
+    if (_logger->logLevel() >= com::ILogger::LevelBabble)
+    {
+        printSearchPaths();
+    }
+    _logger->babble(WMLogLambda(log << "compiling '" << file << "'"));
+    _compiler->compile(document);
+    _logger->babble(WMLogLambda(log << "write document"));
+}
+
+void MusicXmlCompilerProgram::addSearchPath(const com::String &path)
+{
+    auto &wm = com::getWerckmeister();
+    wm.addSearchPath(path);
+}
+
+void MusicXmlCompilerProgram::prepareSearchPaths()
+{
+    using boost::filesystem::path;
+    using boost::filesystem::system_complete;
+
+    addSearchPath(".");
+    auto execPath = path(app::os::getExecutablePath());
+    addSearchPath(execPath.string());
+    addSearchPath(system_complete(execPath / path("../share/werckmeister")).string());
+#ifndef WIN32
+    addSearchPath((path("/usr/local/share/werckmeister").string()));
+#endif
+    const char* sfPath = std::getenv("WM_SOUNDFONT_PATH");
+    if (sfPath)
+    {
+        addSearchPath(sfPath);
+    }
+
+    const char* wmsPath = std::getenv("WM_SEARCH_PATH");
+    if (wmsPath)
+    {
+        std::vector<com::String> paths;
+        boost::split(paths, wmsPath, boost::is_any_of(";"));
+        for(const auto& path : paths)
+        {
+            addSearchPath(path);
+        }
+    }
+
+
+}
+
+void MusicXmlCompilerProgram::printSearchPaths() const
+{
+    const auto &paths = com::getWerckmeister().searchPaths();
+    auto strSearchPaths = boost::algorithm::join(paths, "\n");
+    _logger->babble(WMLogLambda(log << "search paths:" << std::endl
+                                    << strSearchPaths << std::endl));
+}
+
+int MusicXmlCompilerProgram::execute()
+{
+    try
+    {
+        if (_programOptions->isHelpSet())
+        {
+            _programOptions->printHelpText(std::cout);
+            std::cout << std::endl;
+            return 0;
+        }
+        if (_programOptions->isVersionSet())
+        {
+            auto &wm = com::getWerckmeister();
+            std::cout << wm.version() << std::endl;
+            return 0;
+        }
+        if (!_programOptions->isInputSet())
+        {
+            throw std::runtime_error("missing input file");
+        }
+        compile();
+        return 0;
+    }
+    catch (const com::Exception &ex)
+    {
+        std::cerr << ex.what() << std::endl;
+    }
+    catch (const std::exception &ex)
+    {
+        std::cerr << ex.what() << std::endl;
+    }
+    catch (...)
+    {
+        std::cerr << "unkown error" << std::endl;
+    }
+    return -1;
+}
