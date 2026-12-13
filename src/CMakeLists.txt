@@ -38,6 +38,7 @@ SET (SRC_FETZER_LIB
     compiler/context/MidiContext.cpp
     compiler/context/AContext.cpp
     compiler/context/MusicXmlContext.cpp
+    compiler/MusicXmlRenderer.cpp
     compiler/Preprocessor.cpp
     compiler/SheetEventRenderer.cpp
     compiler/spielanweisung/ASpielanweisung.cpp
@@ -170,6 +171,7 @@ SET (SRC_SHEET_FMAPP
     app/boostTimer.cpp
     app/ADocumentWriter.cpp
     app/MidiFileWriter.cpp
+    app/MusicXmlFileWriter.cpp
     app/midiProvider.cpp
     app/UdpSender.cpp
     app/JsonWriter.cpp

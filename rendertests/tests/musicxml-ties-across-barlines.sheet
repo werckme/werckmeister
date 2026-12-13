@@ -1,0 +1,13 @@
+-- #music-xml
+-- a tie in the source is merged into one note and split again at the barlines,
+-- durations without a single note value are split into tied notes
+device: SC1 midi 3;
+instrumentDef: piano   SC1 0 0 0;
+
+[
+instrument: piano;
+{
+    c2 d2~ | d1~ | d4 e2.~ | e8 f4~ f4~ f8 g4 |
+    r8 a2~ a8 r4 | b1~ | b1 |
+}
+]

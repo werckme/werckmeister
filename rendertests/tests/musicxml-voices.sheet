@@ -1,0 +1,18 @@
+-- #music-xml
+-- every werckmeister voice becomes at least one MusicXML voice,
+-- overlapping notes within one voice are distributed to additional voices
+device: SC1 midi 3;
+instrumentDef: piano   SC1 0 0 0;
+
+[
+instrument: piano;
+{
+    e'4 f' g' a' | b'1 | c''2 r2 |
+}
+{
+    c2 d | r1 | e4 f g2 |
+}
+{
+    r1 | g,2 a,4 b, | c1 |
+}
+]

@@ -2,6 +2,7 @@
 
 import os
 from compare_midi import compare
+from compare_musicxml import compare as compare_musicxml
 from blessed import Terminal
 import re
 import itertools
@@ -16,6 +17,7 @@ if os.name == 'nt':
 TAG_SKIP_TEST = 'ignore'
 TAG_POST_TEST = 'post-test'
 TAG_POST_SHOULD_FAIL = 'should-fail'
+TAG_MUSIC_XML = 'music-xml'
 print(f"using {compiler_path}")
 def get_test_tags(sheetfile) -> list:
     lines = []
@@ -80,9 +82,12 @@ if __name__ == '__main__':
         if specific_file is not None and specific_file != infile :
             continue
         test_tags = get_test_tags(infile)
-        midifile = f"{testfile}.mid"
-        reffile = os.path.abspath(os.path.join(refdir,midifile))
+        is_music_xml_test = TAG_MUSIC_XML in test_tags
+        outfile = f"{testfile}.xml" if is_music_xml_test else f"{testfile}.mid"
+        reffile = os.path.abspath(os.path.join(refdir,outfile))
         compiler_args = [infile]
+        if is_music_xml_test:
+            compiler_args.extend(['--mode', 'musicXml'])
         test_args = get_args_from_tags(test_tags)
         compiler_args.extend(test_args)
         try:
@@ -95,8 +100,11 @@ if __name__ == '__main__':
             ret = os.system(f"{compiler} {' '.join(compiler_args)}")
             if ret != 0:
                 raise Exception(f"compiler execution failed: {ret}")
-            compare(reffile, midifile, test_tags)
-            postprocess({"referenceMidiFile": reffile, "midiFile": midifile, "sheetFile": infile}, test_tags)
+            if is_music_xml_test:
+                compare_musicxml(reffile, outfile)
+            else:
+                compare(reffile, outfile, test_tags)
+                postprocess({"referenceMidiFile": reffile, "midiFile": outfile, "sheetFile": infile}, test_tags)
             print(term.green + "OK" + term.normal)
         except Exception as ex:
             if TAG_POST_SHOULD_FAIL in test_tags:
@@ -108,7 +116,7 @@ if __name__ == '__main__':
             print(term.orange + "  " + str(ex))
             print(term.normal)
         finally:
-            pass #os.remove(midifile)
+            pass #os.remove(outfile)
     print("-----------------------------------")
     print(f"Tested Executable: {compiler}" )
     print(f"Total={ranAndFailedAndIgnored[0]}\tFailed={ranAndFailedAndIgnored[1]}\tIgnored={ranAndFailedAndIgnored[2]}")

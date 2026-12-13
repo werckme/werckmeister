@@ -77,6 +77,7 @@ void MusicXmlCompilerProgram::compile()
     _logger->babble(WMLogLambda(log << "compiling '" << file << "'"));
     _compiler->compile(document);
     _logger->babble(WMLogLambda(log << "write document"));
+    _documentWriter->write(document);
 }
 
 void MusicXmlCompilerProgram::addSearchPath(const com::String &path)
@@ -150,15 +151,15 @@ int MusicXmlCompilerProgram::execute()
     }
     catch (const com::Exception &ex)
     {
-        std::cerr << ex.what() << std::endl;
+        _documentWriter->writeException(ex);
     }
     catch (const std::exception &ex)
     {
-        std::cerr << ex.what() << std::endl;
+        _documentWriter->writeException(ex);
     }
     catch (...)
     {
-        std::cerr << "unkown error" << std::endl;
+        _documentWriter->writeUnknownException();
     }
     return -1;
 }

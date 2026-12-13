@@ -219,26 +219,19 @@ namespace com
         os << ">";
         for(const auto &child : children)
         {
-            os << std::endl;
-            os << std::string(child->indent, indentChar);
+            os << '\n' << std::string(child->indent, indentChar);
             child->write(os);
         }
         if (children.empty())
         {
-            os << textValue;
-            os << "</" << name << ">";
+            os << textValue << "</" << name << ">";
+            return;
         }
-        else
+        os << '\n';
+        if (!textValue.empty())
         {
-            if (!textValue.empty())
-            {
-                os << std::string(indent+1, indentChar) << textValue << std::endl;
-            }
-            os << std::string(indent, indentChar) << "</" << name << ">";
+            os << std::string(indent+1, indentChar) << textValue << '\n';
         }
-        if (!isRoot())
-        {
-            os << std::endl;
-        }
+        os << std::string(indent, indentChar) << "</" << name << ">";
     }
 }

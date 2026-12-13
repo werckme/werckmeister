@@ -1,0 +1,22 @@
+-- #music-xml
+-- notes rendered by templates end up in the part of the template's instrument
+using "../../examples/chords/default.chords";
+device: SC1 midi 3;
+instrumentDef: piano   SC1 0 0 0;
+
+[
+type: template;
+name: comp;
+instrument: piano;
+{
+    <I III V>2 <I III V>4 r4 |
+}
+]
+
+[
+type: accomp;
+{
+    /template: comp/
+    C | F | G7 | C |
+}
+]

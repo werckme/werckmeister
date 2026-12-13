@@ -1,4 +1,5 @@
 rendertests/*.mid
+rendertests/*.xml
 src/com/config.hpp
 cefapp/third_party/
 third_party

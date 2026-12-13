@@ -20,6 +20,7 @@ protected:
     compiler::ICompilerPtr _compiler;
     compiler::IContextPtr _context;
     compiler::IPreprocessorPtr _preprocessor;
+    app::IDocumentWriterPtr _documentWriter;
 
 public:
     MusicXmlCompilerProgram(
@@ -34,7 +35,8 @@ public:
                                                                                    _documentParser(documentParser),
                                                                                    _compiler(compiler),
                                                                                    _context(context),
-                                                                                   _preprocessor(preprocessor)
+                                                                                   _preprocessor(preprocessor),
+                                                                                   _documentWriter(documentWriter)
     {
     }
     virtual int execute();

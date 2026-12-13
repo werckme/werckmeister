@@ -19,6 +19,7 @@
 #include <compiler/DefinitionsServer.h>
 #include <com/midi.hpp>
 #include <app/MidiFileWriter.h>
+#include <app/MusicXmlFileWriter.h>
 #include <app/JsonWriter.h>
 #include <compiler/DefaultCompilerVisitor.h>
 #include <app/TimelineVisitor.hpp>
@@ -94,6 +95,10 @@ int main(int argc, const char **argv)
 			if (programOptionsPtr->isJsonModeSet() || programOptionsPtr->isJsonDocInfoMode() || programOptionsPtr->isJsonDebugInfoMode())
 			{
 				return injector.template create<std::shared_ptr<app::JsonWriter>>();
+			}
+			if (programOptionsPtr->isMusicXmlMode())
+			{
+				return injector.template create<std::shared_ptr<app::MusicXmlFileWriter>>();
 			}
 			return injector.template create<std::shared_ptr<app::MidiFileWriter>>();
 		}),

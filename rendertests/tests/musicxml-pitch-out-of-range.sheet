@@ -1,0 +1,10 @@
+-- #music-xml #should-fail
+device: SC1 midi 3;
+instrumentDef: piano   SC1 0 0 0;
+
+[
+instrument: piano;
+{
+    c,,,,,1 |
+}
+]

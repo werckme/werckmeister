@@ -338,9 +338,9 @@ BOOST_AUTO_TEST_CASE(test_xml_many_nodes)
     for (int i = 0; i < numChildren; ++i)
     {
         children[i]->attr("n", std::to_string(i)).open("d").text(std::to_string(i));
-        expected += "\n\t<c n=\"" + std::to_string(i) + "\">\n\t\t<d>" + std::to_string(i) + "</d>\n\t</c>\n";
+        expected += "\n\t<c n=\"" + std::to_string(i) + "\">\n\t\t<d>" + std::to_string(i) + "</d>\n\t</c>";
     }
-    expected += "</root>";
+    expected += "\n</root>";
     BOOST_CHECK(&children.front()->close() == &root);
     root.write(ss);
     BOOST_CHECK_EQUAL(expected, ss.str());
@@ -352,4 +352,19 @@ BOOST_AUTO_TEST_CASE(test_xml_parent_constructor_validates_name)
     XmlWriterNode html("html");
     BOOST_CHECK_THROW(XmlWriterNode(&html, "a><script"), XmlWriterException);
     BOOST_CHECK_THROW(XmlWriterNode(nullptr, ""), XmlWriterException);
+}
+
+BOOST_AUTO_TEST_CASE(test_xml_siblings_without_blank_lines)
+{
+    using namespace com;
+    std::stringstream ss;
+    XmlWriterNode html("html");
+    html
+        .open("head")
+            .open("title").text("a").close()
+            .open("meta").close()
+        .close()
+        .open("body").close();
+    html.write(ss);
+    BOOST_CHECK_EQUAL("<html>\n\t<head>\n\t\t<title>a</title>\n\t\t<meta></meta>\n\t</head>\n\t<body></body>\n</html>", ss.str());
 }

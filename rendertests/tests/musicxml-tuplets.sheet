@@ -1,0 +1,13 @@
+-- #music-xml
+device: SC1 midi 3;
+instrumentDef: piano   SC1 0 0 0;
+
+[
+instrument: piano;
+{
+    c8t d e  f4t g a  b4 |
+    c'8n5 d' e' f' g'  a'2. |
+    c16n7 d e f g a b  c'16n9 d' e' f' g' a' b' c'' d''  c''2. |
+    c2t d e |
+}
+]

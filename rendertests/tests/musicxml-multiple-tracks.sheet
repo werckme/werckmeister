@@ -1,0 +1,26 @@
+-- #music-xml
+-- every track with notes becomes a part. Without a clef cue, low parts get a bass clef.
+tempo: 95;
+device: SC1 midi 3;
+instrumentDef: flute   SC1 0 0 73;
+instrumentDef: piano   SC1 1 0 0;
+instrumentDef: bass    SC1 2 0 32;
+
+[
+instrument: flute;
+{
+    g'2 a' | b'1 |
+}
+]
+[
+instrument: piano;
+{
+    <c e g>1 | <b,, d f g>1 |
+}
+]
+[
+instrument: bass;
+{
+    c,2 g,, | g,,1 |
+}
+]

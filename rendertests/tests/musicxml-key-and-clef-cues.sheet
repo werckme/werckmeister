@@ -1,0 +1,25 @@
+-- #music-xml
+-- keys and clefs are not part of werckmeister, they can be set via cues.
+-- flat keys are spelled with flats, all others with sharps
+device: SC1 midi 3;
+instrumentDef: piano   SC1 0 0 0;
+
+[
+instrument: piano;
+{
+    /cue: "musicxml-key-bb-major"/
+    /cue: "musicxml-clef-treble"/
+    bb4 eb' db' ab | 
+    /cue: "musicxml-key-e-major"/
+    /cue: "musicxml-clef-alto"/
+    e4 f# g# c# | 
+    /cue: "musicxml-key-cminor"/
+    /cue: "musicxml-clef-bass"/
+    c,4 eb, ab, b, |
+    /cue: "musicxml-key-f#-minor"/
+    /cue: "musicxml-clef-tenor"/
+    f#4 a c#' e# |
+    /cue: "a regular cue"/
+    c1 |
+}
+]
