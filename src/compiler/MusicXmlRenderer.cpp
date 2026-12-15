@@ -6,8 +6,11 @@
 #include <algorithm>
 #include <cmath>
 #include <map>
+#include <memory>
+#include <optional>
 #include <set>
 #include <sstream>
+#include <string>
 #include <vector>
 
 namespace compiler
@@ -24,6 +27,7 @@ namespace compiler
 			int dots = 0;
 			int actualNotes = 1;
 			int normalNotes = 1;
+			int beams = 0;
 			Divisions duration = 0;
 			bool isTuplet() const { return actualNotes != normalNotes; }
 		};
@@ -70,6 +74,7 @@ namespace compiler
 						value.dots = modifier.dots;
 						value.actualNotes = modifier.actualNotes;
 						value.normalNotes = modifier.normalNotes;
+						value.beams = std::max(0, static_cast<int>(typeIndex) - 2);
 						value.duration = numerator / denominator;
 						byDuration_.insert({value.duration, value});
 					}
@@ -142,12 +147,34 @@ namespace compiler
 			return a / b - ((a % b != 0) && ((a < 0) != (b < 0)));
 		}
 
-		XmlPitch toXmlPitch(int midiNumber, bool preferFlats)
+		int keyAlter(char step, int fifths)
 		{
+			static const std::string sharpOrder = "FCGDAEB";
+			int index = static_cast<int>(sharpOrder.find(step));
+			if (fifths > 0)
+			{
+				return index < fifths ? 1 : 0;
+			}
+			return 6 - index < -fifths ? -1 : 0;
+		}
+
+		XmlPitch toXmlPitch(int midiNumber, int fifths)
+		{
+			static const struct { const char *step; int semitones; } naturals[] = {{"C", 0}, {"D", 2}, {"E", 4}, {"F", 5}, {"G", 7}, {"A", 9}, {"B", 11}};
 			static const XmlPitch sharps[] = {{"C", 0}, {"C", 1}, {"D", 0}, {"D", 1}, {"E", 0}, {"F", 0}, {"F", 1}, {"G", 0}, {"G", 1}, {"A", 0}, {"A", 1}, {"B", 0}};
 			static const XmlPitch flats[] = {{"C", 0}, {"D", -1}, {"D", 0}, {"E", -1}, {"E", 0}, {"F", 0}, {"G", -1}, {"G", 0}, {"A", -1}, {"A", 0}, {"B", -1}, {"B", 0}};
 			int pitchClass = ((midiNumber % 12) + 12) % 12;
-			XmlPitch result = preferFlats ? flats[pitchClass] : sharps[pitchClass];
+			// a note of the key is spelled as the key signature does, e.g. cb in gb major
+			for (const auto &natural : naturals)
+			{
+				int alter = keyAlter(natural.step[0], fifths);
+				int octave = floorDiv(midiNumber - alter, 12) - 1;
+				if ((natural.semitones + alter + 12) % 12 == pitchClass && octave >= 0)
+				{
+					return {natural.step, alter, octave};
+				}
+			}
+			XmlPitch result = fifths < 0 ? flats[pitchClass] : sharps[pitchClass];
 			result.octave = floorDiv(midiNumber, 12) - 1;
 			return result;
 		}
@@ -228,11 +255,149 @@ namespace compiler
 			Divisions start = 0;
 			Divisions end = 0;
 			std::set<int> midiNumbers;
+			int fifths = 0;
 		};
 		/**
 		 * a sequence of non overlapping chords, will be written as one MusicXML voice
 		 */
 		typedef std::vector<Chord> Layer;
+
+		struct WrittenNote
+		{
+			XmlPitch pitch;
+			const char *accidental = nullptr;
+		};
+
+		/**
+		 * a rest, a note or a chord with a single note value
+		 */
+		struct Element
+		{
+			Divisions start = 0;
+			NoteValue value;
+			std::vector<WrittenNote> notes;
+			bool tieStop = false;
+			bool tieStart = false;
+			std::vector<const char *> beams;
+			bool isRest() const { return notes.empty(); }
+		};
+		typedef std::vector<Element> Elements;
+
+		const char *accidentalName(int alter)
+		{
+			return alter == 0 ? "natural" : alter > 0 ? "sharp" : "flat";
+		}
+
+		/**
+		 * an accidental is valid for all voices of the measure, but only for its own octave
+		 */
+		void assignAccidentals(std::vector<Elements> &voices, int fifths)
+		{
+			typedef std::pair<std::string, int> StaffPosition;
+			std::map<Divisions, std::map<StaffPosition, std::vector<WrittenNote *>>> notesByTime;
+			for (auto &elements : voices)
+			{
+				for (auto &element : elements)
+				{
+					if (element.tieStop)
+					{
+						continue;
+					}
+					for (auto &note : element.notes)
+					{
+						notesByTime[element.start][{note.pitch.step, note.pitch.octave}].push_back(&note);
+					}
+				}
+			}
+			std::map<StaffPosition, std::optional<int>> validAlters;
+			for (auto &[time, notesByPosition] : notesByTime)
+			{
+				for (auto &[staffPosition, notes] : notesByPosition)
+				{
+					int alter = notes.front()->pitch.alter;
+					bool isAmbiguous = std::any_of(notes.begin(), notes.end(), [alter](const WrittenNote *note)
+												   { return note->pitch.alter != alter; });
+					if (isAmbiguous)
+					{
+						for (auto *note : notes)
+						{
+							note->accidental = accidentalName(note->pitch.alter);
+						}
+						validAlters[staffPosition] = std::nullopt;
+						continue;
+					}
+					auto valid = validAlters.insert({staffPosition, keyAlter(staffPosition.first[0], fifths)}).first;
+					if (valid->second != alter)
+					{
+						notes.front()->accidental = accidentalName(alter);
+						valid->second = alter;
+					}
+				}
+			}
+		}
+
+		void beamGroup(const std::vector<Element *> &group)
+		{
+			if (group.size() < 2)
+			{
+				return;
+			}
+			for (size_t index = 0; index < group.size(); ++index)
+			{
+				for (int level = 1; level <= group[index]->value.beams; ++level)
+				{
+					bool hasPrevious = index > 0 && group[index - 1]->value.beams >= level;
+					bool hasNext = index + 1 < group.size() && group[index + 1]->value.beams >= level;
+					const char *beam = hasPrevious && hasNext ? "continue"
+									   : hasPrevious		  ? "end"
+									   : hasNext			  ? "begin"
+									   : index == 0			  ? "forward hook"
+															  : "backward hook";
+					group[index]->beams.push_back(beam);
+				}
+			}
+		}
+
+		/**
+		 * connects neighboring notes within the same beat, rests interrupt a beam
+		 */
+		void assignBeams(Elements &elements, const Measure &measure, Divisions measureStart, Divisions divisionsPerQuarter)
+		{
+			const bool isCompound = measure.denominator >= 8 && measure.numerator > 3 && measure.numerator % 3 == 0;
+			// beats are counted in 1/unit notes, so 5/8 becomes 2+3 and 7/8 2+2+3
+			const int unit = std::max(4, measure.denominator);
+			const int unitsPerBeat = unit == 4 ? 1 : isCompound ? 3 : 2;
+			const Divisions numberOfBeats = std::max(1, measure.numerator * unit / measure.denominator / unitsPerBeat);
+			std::vector<Element *> group;
+			std::pair<bool, Divisions> groupId;
+			Divisions tupletEnd = 0;
+			for (auto &element : elements)
+			{
+				const auto &value = element.value;
+				// a tuplet longer than a beat, e.g. 5 eighths in a half, must not be split at the beat
+				Divisions tupletLength = value.isTuplet() ? value.duration * value.actualNotes : 0;
+				bool isLongTuplet = tupletLength * unit > 4 * divisionsPerQuarter * unitsPerBeat;
+				if (isLongTuplet && element.start >= tupletEnd)
+				{
+					tupletEnd = element.start + tupletLength;
+				}
+				Divisions beat = (element.start - measureStart) * unit / (4 * divisionsPerQuarter * unitsPerBeat);
+				std::pair<bool, Divisions> id = element.start < tupletEnd ? std::make_pair(true, tupletEnd)
+																		  : std::make_pair(false, std::min(beat, numberOfBeats - 1));
+				bool canBeBeamed = !element.isRest() && value.beams > 0;
+				if (!canBeBeamed || id != groupId)
+				{
+					beamGroup(group);
+					group.clear();
+				}
+				groupId = id;
+				if (canBeBeamed)
+				{
+					group.push_back(&element);
+				}
+			}
+			beamGroup(group);
+		}
 
 		struct AttributeChange
 		{
@@ -405,7 +570,31 @@ namespace compiler
 					bool isLowPart = noteCount > 0 && midiSum < MusicXmlContext::MiddleC * noteCount;
 					firstMeasure.clef = isLowPart ? MusicXmlContext::Clef{"F", 4} : MusicXmlContext::Clef{"G", 2};
 				}
+				for (auto &layer : part.layers)
+				{
+					for (auto &chord : layer)
+					{
+						chord.fifths = fifthsAt(part, chord.start);
+					}
+				}
 				return part;
+			}
+
+			/**
+			 * a tied note keeps its spelling, even if the key changes in the meantime
+			 */
+			int fifthsAt(const Part &part, Divisions position) const
+			{
+				int fifths = 0;
+				for (const auto &[measureIndex, change] : part.attributeChanges)
+				{
+					if (toDivisions(measures_[measureIndex].start) > position)
+					{
+						break;
+					}
+					fifths = change.fifths.value_or(fifths);
+				}
+				return fifths;
 			}
 
 			void writePart(com::XmlWriterNode &score, const Part &part, bool isFirstPart)
@@ -433,43 +622,85 @@ namespace compiler
 					}
 					Divisions measureStart = toDivisions(measure.start);
 					Divisions measureEnd = toDivisions(measure.start + measure.length);
-					bool anyLayerWritten = false;
+					std::vector<Elements> voices(part.layers.size());
 					for (size_t layerIndex = 0; layerIndex < part.layers.size(); ++layerIndex)
 					{
-						const auto &layer = part.layers[layerIndex];
-						auto &cursor = layerCursors[layerIndex];
-						while (cursor < layer.size() && layer[cursor].end <= measureStart)
-						{
-							++cursor;
-						}
-						bool hasContent = cursor < layer.size() && layer[cursor].start < measureEnd;
-						if (!hasContent && layerIndex > 0)
+						voices[layerIndex] = createElements(part.layers[layerIndex], layerCursors[layerIndex], measureStart, measureEnd);
+						assignBeams(voices[layerIndex], measure, measureStart, divisionsPerQuarter_);
+					}
+					assignAccidentals(voices, fifths);
+					bool anyVoiceWritten = false;
+					for (size_t voiceIndex = 0; voiceIndex < voices.size(); ++voiceIndex)
+					{
+						const auto &elements = voices[voiceIndex];
+						if (elements.empty() && voiceIndex > 0)
 						{
 							continue;
 						}
-						if (anyLayerWritten)
+						if (anyVoiceWritten)
 						{
 							measureNode.open("backup").open("duration").text(std::to_string(measureEnd - measureStart));
 						}
-						anyLayerWritten = true;
-						int voice = static_cast<int>(layerIndex) + 1;
-						if (!hasContent)
+						anyVoiceWritten = true;
+						int voice = static_cast<int>(voiceIndex) + 1;
+						if (elements.empty())
 						{
 							writeMeasureRest(measureNode, measureEnd - measureStart, voice);
 							continue;
 						}
-						Divisions position = measureStart;
-						for (size_t chordIndex = cursor; chordIndex < layer.size() && layer[chordIndex].start < measureEnd; ++chordIndex)
+						for (const auto &element : elements)
 						{
-							const auto &chord = layer[chordIndex];
-							Divisions segmentStart = std::max(chord.start, measureStart);
-							Divisions segmentEnd = std::min(chord.end, measureEnd);
-							writeRests(measureNode, segmentStart - position, voice);
-							writeChord(measureNode, chord, segmentStart, segmentEnd, voice, fifths < 0);
-							position = segmentEnd;
+							writeElement(measureNode, element, voice);
 						}
-						writeRests(measureNode, measureEnd - position, voice);
 					}
+				}
+			}
+
+			/**
+			 * @return the elements of a layer within a measure, empty if there are no notes
+			 */
+			Elements createElements(const Layer &layer, size_t &cursor, Divisions measureStart, Divisions measureEnd) const
+			{
+				Elements elements;
+				while (cursor < layer.size() && layer[cursor].end <= measureStart)
+				{
+					++cursor;
+				}
+				Divisions position = measureStart;
+				for (size_t index = cursor; index < layer.size() && layer[index].start < measureEnd; ++index)
+				{
+					const auto &chord = layer[index];
+					Divisions start = std::max(chord.start, measureStart);
+					Divisions end = std::min(chord.end, measureEnd);
+					addElements(elements, position, start, nullptr);
+					addElements(elements, start, end, &chord);
+					position = end;
+				}
+				if (!elements.empty())
+				{
+					addElements(elements, position, measureEnd, nullptr);
+				}
+				return elements;
+			}
+
+			void addElements(Elements &elements, Divisions start, Divisions end, const Chord *chord) const
+			{
+				for (const auto &value : noteValues_->split(end - start))
+				{
+					Element element;
+					element.start = start;
+					element.value = value;
+					start += value.duration;
+					if (chord != nullptr)
+					{
+						element.tieStop = element.start > chord->start;
+						element.tieStart = start < chord->end;
+						for (int midiNumber : chord->midiNumbers)
+						{
+							element.notes.push_back({toXmlPitch(midiNumber, chord->fifths)});
+						}
+					}
+					elements.push_back(element);
 				}
 			}
 
@@ -520,53 +751,43 @@ namespace compiler
 				note.open("voice").text(std::to_string(voice));
 			}
 
-			void writeRests(com::XmlWriterNode &measureNode, Divisions duration, int voice)
+			void writeElement(com::XmlWriterNode &measureNode, const Element &element, int voice)
 			{
-				for (const auto &value : noteValues_->split(duration))
+				if (element.isRest())
 				{
 					auto &note = measureNode.open("note");
 					note.open("rest");
-					writeDurationAndType(note, value, voice, false, false);
+					writeNoteDetails(note, element, voice, nullptr, false);
+					return;
 				}
-			}
-
-			void writeChord(com::XmlWriterNode &measureNode, const Chord &chord, Divisions segmentStart, Divisions segmentEnd, int voice, bool preferFlats)
-			{
-				auto values = noteValues_->split(segmentEnd - segmentStart);
-				for (size_t valueIndex = 0; valueIndex < values.size(); ++valueIndex)
+				for (size_t index = 0; index < element.notes.size(); ++index)
 				{
-					bool tieStop = valueIndex > 0 || segmentStart > chord.start;
-					bool tieStart = valueIndex + 1 < values.size() || segmentEnd < chord.end;
-					bool isFirstChordNote = true;
-					for (int midiNumber : chord.midiNumbers)
+					const auto &writtenNote = element.notes[index];
+					auto &note = measureNode.open("note");
+					if (index > 0)
 					{
-						auto &note = measureNode.open("note");
-						if (!isFirstChordNote)
-						{
-							note.open("chord");
-						}
-						isFirstChordNote = false;
-						auto xmlPitch = toXmlPitch(midiNumber, preferFlats);
-						auto &pitch = note.open("pitch");
-						pitch.open("step").text(xmlPitch.step);
-						if (xmlPitch.alter != 0)
-						{
-							pitch.open("alter").text(std::to_string(xmlPitch.alter));
-						}
-						pitch.open("octave").text(std::to_string(xmlPitch.octave));
-						writeDurationAndType(note, values[valueIndex], voice, tieStop, tieStart);
+						note.open("chord");
 					}
+					auto &pitch = note.open("pitch");
+					pitch.open("step").text(writtenNote.pitch.step);
+					if (writtenNote.pitch.alter != 0)
+					{
+						pitch.open("alter").text(std::to_string(writtenNote.pitch.alter));
+					}
+					pitch.open("octave").text(std::to_string(writtenNote.pitch.octave));
+					writeNoteDetails(note, element, voice, writtenNote.accidental, index == 0);
 				}
 			}
 
-			void writeDurationAndType(com::XmlWriterNode &note, const NoteValue &value, int voice, bool tieStop, bool tieStart)
+			void writeNoteDetails(com::XmlWriterNode &note, const Element &element, int voice, const char *accidental, bool withBeams)
 			{
+				const auto &value = element.value;
 				note.open("duration").text(std::to_string(value.duration));
-				if (tieStop)
+				if (element.tieStop)
 				{
 					note.open("tie").attr("type", "stop");
 				}
-				if (tieStart)
+				if (element.tieStart)
 				{
 					note.open("tie").attr("type", "start");
 				}
@@ -576,20 +797,28 @@ namespace compiler
 				{
 					note.open("dot");
 				}
+				if (accidental != nullptr)
+				{
+					note.open("accidental").text(accidental);
+				}
 				if (value.isTuplet())
 				{
 					note.open("time-modification")
 						.open("actual-notes").text(std::to_string(value.actualNotes)).close()
 						.open("normal-notes").text(std::to_string(value.normalNotes));
 				}
-				if (tieStop || tieStart)
+				for (size_t index = 0; withBeams && index < element.beams.size(); ++index)
+				{
+					note.open("beam").attr("number", std::to_string(index + 1)).text(element.beams[index]);
+				}
+				if (element.tieStop || element.tieStart)
 				{
 					auto &notations = note.open("notations");
-					if (tieStop)
+					if (element.tieStop)
 					{
 						notations.open("tied").attr("type", "stop");
 					}
-					if (tieStart)
+					if (element.tieStart)
 					{
 						notations.open("tied").attr("type", "start");
 					}

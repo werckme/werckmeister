@@ -43,6 +43,7 @@
 					<actual-notes>3</actual-notes>
 					<normal-notes>2</normal-notes>
 				</time-modification>
+				<beam number="1">begin</beam>
 			</note>
 			<note>
 				<pitch>
@@ -56,6 +57,7 @@
 					<actual-notes>3</actual-notes>
 					<normal-notes>2</normal-notes>
 				</time-modification>
+				<beam number="1">continue</beam>
 			</note>
 			<note>
 				<pitch>
@@ -69,6 +71,7 @@
 					<actual-notes>3</actual-notes>
 					<normal-notes>2</normal-notes>
 				</time-modification>
+				<beam number="1">end</beam>
 			</note>
 			<note>
 				<pitch>
@@ -132,6 +135,8 @@
 					<actual-notes>5</actual-notes>
 					<normal-notes>4</normal-notes>
 				</time-modification>
+				<beam number="1">begin</beam>
+				<beam number="2">begin</beam>
 			</note>
 			<note>
 				<pitch>
@@ -145,6 +150,8 @@
 					<actual-notes>5</actual-notes>
 					<normal-notes>4</normal-notes>
 				</time-modification>
+				<beam number="1">continue</beam>
+				<beam number="2">continue</beam>
 			</note>
 			<note>
 				<pitch>
@@ -158,6 +165,8 @@
 					<actual-notes>5</actual-notes>
 					<normal-notes>4</normal-notes>
 				</time-modification>
+				<beam number="1">continue</beam>
+				<beam number="2">continue</beam>
 			</note>
 			<note>
 				<pitch>
@@ -171,6 +180,8 @@
 					<actual-notes>5</actual-notes>
 					<normal-notes>4</normal-notes>
 				</time-modification>
+				<beam number="1">continue</beam>
+				<beam number="2">continue</beam>
 			</note>
 			<note>
 				<pitch>
@@ -184,6 +195,8 @@
 					<actual-notes>5</actual-notes>
 					<normal-notes>4</normal-notes>
 				</time-modification>
+				<beam number="1">end</beam>
+				<beam number="2">end</beam>
 			</note>
 			<note>
 				<pitch>
@@ -209,6 +222,9 @@
 					<actual-notes>7</actual-notes>
 					<normal-notes>4</normal-notes>
 				</time-modification>
+				<beam number="1">begin</beam>
+				<beam number="2">begin</beam>
+				<beam number="3">begin</beam>
 			</note>
 			<note>
 				<pitch>
@@ -222,6 +238,9 @@
 					<actual-notes>7</actual-notes>
 					<normal-notes>4</normal-notes>
 				</time-modification>
+				<beam number="1">continue</beam>
+				<beam number="2">continue</beam>
+				<beam number="3">continue</beam>
 			</note>
 			<note>
 				<pitch>
@@ -235,6 +254,9 @@
 					<actual-notes>7</actual-notes>
 					<normal-notes>4</normal-notes>
 				</time-modification>
+				<beam number="1">continue</beam>
+				<beam number="2">continue</beam>
+				<beam number="3">continue</beam>
 			</note>
 			<note>
 				<pitch>
@@ -248,6 +270,9 @@
 					<actual-notes>7</actual-notes>
 					<normal-notes>4</normal-notes>
 				</time-modification>
+				<beam number="1">continue</beam>
+				<beam number="2">continue</beam>
+				<beam number="3">continue</beam>
 			</note>
 			<note>
 				<pitch>
@@ -261,6 +286,9 @@
 					<actual-notes>7</actual-notes>
 					<normal-notes>4</normal-notes>
 				</time-modification>
+				<beam number="1">continue</beam>
+				<beam number="2">continue</beam>
+				<beam number="3">continue</beam>
 			</note>
 			<note>
 				<pitch>
@@ -274,6 +302,9 @@
 					<actual-notes>7</actual-notes>
 					<normal-notes>4</normal-notes>
 				</time-modification>
+				<beam number="1">continue</beam>
+				<beam number="2">continue</beam>
+				<beam number="3">continue</beam>
 			</note>
 			<note>
 				<pitch>
@@ -287,6 +318,9 @@
 					<actual-notes>7</actual-notes>
 					<normal-notes>4</normal-notes>
 				</time-modification>
+				<beam number="1">continue</beam>
+				<beam number="2">continue</beam>
+				<beam number="3">continue</beam>
 			</note>
 			<note>
 				<pitch>
@@ -300,6 +334,10 @@
 					<actual-notes>9</actual-notes>
 					<normal-notes>8</normal-notes>
 				</time-modification>
+				<beam number="1">continue</beam>
+				<beam number="2">continue</beam>
+				<beam number="3">continue</beam>
+				<beam number="4">begin</beam>
 			</note>
 			<note>
 				<pitch>
@@ -313,6 +351,10 @@
 					<actual-notes>9</actual-notes>
 					<normal-notes>8</normal-notes>
 				</time-modification>
+				<beam number="1">continue</beam>
+				<beam number="2">continue</beam>
+				<beam number="3">continue</beam>
+				<beam number="4">continue</beam>
 			</note>
 			<note>
 				<pitch>
@@ -326,6 +368,10 @@
 					<actual-notes>9</actual-notes>
 					<normal-notes>8</normal-notes>
 				</time-modification>
+				<beam number="1">continue</beam>
+				<beam number="2">continue</beam>
+				<beam number="3">continue</beam>
+				<beam number="4">continue</beam>
 			</note>
 			<note>
 				<pitch>
@@ -339,6 +385,10 @@
 					<actual-notes>9</actual-notes>
 					<normal-notes>8</normal-notes>
 				</time-modification>
+				<beam number="1">continue</beam>
+				<beam number="2">continue</beam>
+				<beam number="3">continue</beam>
+				<beam number="4">continue</beam>
 			</note>
 			<note>
 				<pitch>
@@ -352,6 +402,10 @@
 					<actual-notes>9</actual-notes>
 					<normal-notes>8</normal-notes>
 				</time-modification>
+				<beam number="1">continue</beam>
+				<beam number="2">continue</beam>
+				<beam number="3">continue</beam>
+				<beam number="4">continue</beam>
 			</note>
 			<note>
 				<pitch>
@@ -365,6 +419,10 @@
 					<actual-notes>9</actual-notes>
 					<normal-notes>8</normal-notes>
 				</time-modification>
+				<beam number="1">continue</beam>
+				<beam number="2">continue</beam>
+				<beam number="3">continue</beam>
+				<beam number="4">continue</beam>
 			</note>
 			<note>
 				<pitch>
@@ -378,6 +436,10 @@
 					<actual-notes>9</actual-notes>
 					<normal-notes>8</normal-notes>
 				</time-modification>
+				<beam number="1">continue</beam>
+				<beam number="2">continue</beam>
+				<beam number="3">continue</beam>
+				<beam number="4">continue</beam>
 			</note>
 			<note>
 				<pitch>
@@ -391,6 +453,10 @@
 					<actual-notes>9</actual-notes>
 					<normal-notes>8</normal-notes>
 				</time-modification>
+				<beam number="1">continue</beam>
+				<beam number="2">continue</beam>
+				<beam number="3">continue</beam>
+				<beam number="4">continue</beam>
 			</note>
 			<note>
 				<pitch>
@@ -404,6 +470,10 @@
 					<actual-notes>9</actual-notes>
 					<normal-notes>8</normal-notes>
 				</time-modification>
+				<beam number="1">end</beam>
+				<beam number="2">end</beam>
+				<beam number="3">end</beam>
+				<beam number="4">end</beam>
 			</note>
 			<note>
 				<pitch>

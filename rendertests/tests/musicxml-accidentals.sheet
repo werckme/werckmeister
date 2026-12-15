@@ -1,0 +1,21 @@
+-- #music-xml
+-- accidentals are written if a note differs from the key or from a previous accidental of the same measure.
+-- They are valid for all voices, but only for one octave and not beyond the barline.
+device: SC1 midi 3;
+instrumentDef: piano   SC1 0 0 0;
+
+[
+instrument: piano;
+{
+    c#4 c# c c | c#4 c#' r2 | c2 c#2~ | c#4 c# c2 | <c c#>2 c2 | f#1 | 
+    /cue: "musicxml-key-d-major"/
+    f#4 f f f# | c1 |
+    /cue: "musicxml-key-gb-major"/
+    cb'4 b bb c' | db1~ |
+    /cue: "musicxml-key-c-major"/
+    db2 c#2 |
+}
+{
+    r1 | r1 | r1 | r1 | r1 | r4 f# f r4 | r1 | r1 | r1 | r1 | r1 |
+}
+]

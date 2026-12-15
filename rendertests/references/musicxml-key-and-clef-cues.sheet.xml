@@ -60,6 +60,7 @@
 				<duration>1</duration>
 				<voice>1</voice>
 				<type>quarter</type>
+				<accidental>flat</accidental>
 			</note>
 			<note>
 				<pitch>
@@ -70,6 +71,7 @@
 				<duration>1</duration>
 				<voice>1</voice>
 				<type>quarter</type>
+				<accidental>flat</accidental>
 			</note>
 		</measure>
 		<measure number="2">
@@ -169,6 +171,7 @@
 				<duration>1</duration>
 				<voice>1</voice>
 				<type>quarter</type>
+				<accidental>natural</accidental>
 			</note>
 		</measure>
 		<measure number="4">
@@ -218,6 +221,7 @@
 				<duration>1</duration>
 				<voice>1</voice>
 				<type>quarter</type>
+				<accidental>natural</accidental>
 			</note>
 		</measure>
 		<measure number="5">
@@ -229,6 +233,7 @@
 				<duration>4</duration>
 				<voice>1</voice>
 				<type>whole</type>
+				<accidental>natural</accidental>
 			</note>
 		</measure>
 	</part>

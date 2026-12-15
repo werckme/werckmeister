@@ -1,0 +1,16 @@
+-- #music-xml
+-- beams connect notes within a beat, rests interrupt them
+device: SC1 midi 3;
+instrumentDef: piano   SC1 0 0 0;
+
+[
+instrument: piano;
+{
+    c8 d e f g4 a8 r | c16 d e f g8 a16 b c'8. b16 a16 g8 f16 | c8 d4 e8 r8 f <c e>8 <d f>8 |
+    c8t d e  c16n5 d e f g a b c' d' e'  c32 d e f g8 g4 |
+    c4n5 d e f g  c4 d8 e |
+    /signature: 6 8/ c8 d e f g a |
+    /signature: 3 8/ c8 d e |
+    /signature: 7 8/ c8 d e f g a b |
+}
+]
