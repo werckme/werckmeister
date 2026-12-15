@@ -1,0 +1,20 @@
+-- #music-xml
+-- repeats are written out as in MIDI, because every voice can have its own repeats
+device: SC1 midi 3;
+instrumentDef: piano   SC1 0 0 0;
+
+[
+instrument: piano;
+{
+    /cue: "musicxml-clef-treble"/
+    c'4 d' e' f' |: 
+    /cue: "musicxml-clef-bass"/
+    c,1 |^1 d, :|^2 e, |
+    /cue: "musicxml-clef-treble"/
+    /cue: "a regular cue"/
+    f'1 :|
+}
+{
+    c1 :(x5)| g1 |
+}
+]

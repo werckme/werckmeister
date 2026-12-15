@@ -1,14 +1,16 @@
 #pragma once
 
-#include "ISheetNavigator.h"
+#include "SheetNavigator.h"
 
 namespace compiler
 {
-	/// Is responsible for solving navigation commands such as mark/jump etc.
-	class MusicXmlSheetNavigator : public ISheetNavigator
+	class MusicXmlSheetNavigator : public SheetNavigator
 	{
 	public:
 		virtual ~MusicXmlSheetNavigator() = default;
-		virtual void processNavigation(documentModel::Voice &) override {}
+
+	protected:
+		/// cues are instructions here, e.g. "musicxml-clef-bass", a number would make them invalid
+		virtual void renameIfCueReappears(CueEventCountMap &, documentModel::Event &) override {}
 	};
 }

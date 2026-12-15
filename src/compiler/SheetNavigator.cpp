@@ -30,8 +30,6 @@ namespace
     };
     typedef std::unordered_map<size_t, Jump> Jumps;
     typedef std::unordered_map<com::String, size_t> Marks;
-    typedef unsigned int SourcePosition;
-    typedef std::unordered_map<SourcePosition, int> CueEventCountMap;
     void registerMark(size_t eventContainerIndex, const documentModel::Event &event, Marks &marks)
     {
         auto markCommand = com::getWerckmeister().solve<compiler::ACommand>(event.stringValue);
@@ -155,8 +153,18 @@ namespace
         }
         return -1;
     }
+}
 
-    void renameIfCueReappears(CueEventCountMap &cueEventCountMap, documentModel::Event& event)
+namespace compiler
+{
+    void SheetNavigator::processNavigation(documentModel::Voice &voice)
+    {
+        createRepeatJumps(voice);
+        processJumps(voice);
+    
+    }
+
+    void SheetNavigator::renameIfCueReappears(CueEventCountMap &cueEventCountMap, documentModel::Event& event)
     {
         bool isCueEvent = event.type == documentModel::Event::Meta && event.stringValue == SHEET_META__ADD_CUE;
         if (!isCueEvent) 
@@ -175,16 +183,6 @@ namespace
             return;
         }
         event.metaArgs.front().value = event.metaArgs.front().value + std::to_string(numAppearances);
-    }
-}
-
-namespace compiler
-{
-    void SheetNavigator::processNavigation(documentModel::Voice &voice)
-    {
-        createRepeatJumps(voice);
-        processJumps(voice);
-    
     }
 
     void SheetNavigator::processJumps(documentModel::Voice &voice)
