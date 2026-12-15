@@ -1,4 +1,5 @@
 #include "CompilerProgramOptions.h"
+#include <stdexcept>
 
 #define ARG_HELP "help"
 #define ARG_INPUT "input"
@@ -10,6 +11,7 @@
 #define ARG_DEBUG "debug"
 #define ARG_BEGIN "begin"
 #define ARG_END "end"
+#define ARG_NOFILE "nofile"
 
 namespace
 {
@@ -25,6 +27,7 @@ void CompilerProgramOptions::parseProgrammArgs(size_t argc, const char **argv)
     (ARG_OUTPUT, po::value<std::string>(), "output file")
     (ARG_MODE, po::value<std::string>(), modeHelpText)
     (ARG_NOMETA, "dosen't render midi meta events like track name or tempo")
+    (ARG_NOFILE, "musicXml mode only: writes the result to the console instead of a file")
     (ARG_VERSION, "prints the werckmeister version")
     (ARG_VERBOSE, "prints further informations to the output")
     (ARG_DEBUG, "prints debug informations to the output")
@@ -34,6 +37,14 @@ void CompilerProgramOptions::parseProgrammArgs(size_t argc, const char **argv)
     p.add(ARG_INPUT, -1);
     po::store(po::command_line_parser((int)argc, argv).options(optionsDescription).positional(p).run(), variables);
     po::notify(variables);
+    if (isNoFileSet() && !isMusicXmlMode())
+    {
+        throw std::runtime_error("--" ARG_NOFILE " is only supported in musicXml mode");
+    }
+    if (isNoFileSet() && isOutputSet())
+    {
+        throw std::runtime_error("--" ARG_NOFILE " can not be combined with --" ARG_OUTPUT);
+    }
 }
 
 void CompilerProgramOptions::printHelpText(std::ostream &os)
@@ -74,6 +85,11 @@ bool CompilerProgramOptions::isOutputSet() const
 bool CompilerProgramOptions::isNoMetaSet() const
 {
     return !!variables.count(ARG_NOMETA);
+}
+
+bool CompilerProgramOptions::isNoFileSet() const
+{
+    return !!variables.count(ARG_NOFILE);
 }
 
 com::String CompilerProgramOptions::getOutput() const

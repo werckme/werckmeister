@@ -24,6 +24,7 @@ struct ICompilerProgramOptions
 	virtual double getEnd() const = 0;
 	virtual bool isJsonDebugInfoMode() const = 0;
 	virtual bool isMusicXmlMode() const = 0;
+	virtual bool isNoFileSet() const = 0;
 	virtual ~ICompilerProgramOptions() = default;
 };
 

@@ -57,6 +57,7 @@ public:
 	virtual bool isBeginSet() const override  { return begin > 0; }
 	virtual double getBegin() const override  { return begin; }
 	virtual bool isMusicXmlMode() const override { return false; } 
+	virtual bool isNoFileSet() const override { return false; }
 	virtual bool isEndSet() const override  { return false; }
 	virtual double getEnd() const override  { return 0; }
 	std::string input;

@@ -2,11 +2,18 @@
 #include <compiler/MusicXmlRenderer.h>
 #include <boost/filesystem.hpp>
 #include <fstream>
+#include <iostream>
 
 namespace app
 {
     void MusicXmlFileWriter::write(documentModel::DocumentPtr)
     {
+        if (_programOptions->isNoFileSet())
+        {
+            compiler::renderMusicXml(*_context, std::cout);
+            std::cout.flush();
+            return;
+        }
         std::string outfile = "unnamed.xml";
         if (_programOptions->isOutputSet())
         {
