@@ -44,6 +44,7 @@ namespace compiler
 		virtual documentModel::PitchDef resolvePitch(const documentModel::PitchDef &pitch) = 0;
 		virtual com::String defaultSheetTemplateName() const = 0;
 		virtual void degreeToAbsoluteNote(IContextPtr context, const Event &chordEvent, const Event &degreeEvent, Event &outEvent, bool throwIfChordNotFound = true) = 0;
+		// this overload is uses by Degree.cpp which has no access to a context
 		virtual void degreeToAbsoluteNote(const VoicingStrategies &voicingStrategies, const TimeInfo &timeInfo, const Event &chordEvent, const Event &degreeEvent, Event &outEvent, bool throwIfChordNotFound = true, bool visitVisitors = true) = 0;
 	};
 	typedef std::shared_ptr<IDefinitionsServer> IDefinitionsServerPtr;

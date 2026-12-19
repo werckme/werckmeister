@@ -41,6 +41,7 @@ namespace compiler
 		PhraseDefs &phraseDefs();
 
 	private:
+		IContextPtr tmpContext = nullptr;
 		void prepareTemplateDefinitions();
 		void preparePhraseDefinitions();
 		VoicingStrategy::Pitches degreeToAbsoluteNoteImpl(const documentModel::Event &chord, const documentModel::ChordDef &def, const VoicingStrategy::Pitches &absolutePitches);
