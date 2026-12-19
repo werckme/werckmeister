@@ -128,6 +128,7 @@ namespace compiler
     }
     namespace luaPitches
     {
+        const char *LuaPitchKeyTags = "tags";
         const char *LuaPitchKeyPitch = "pitch";
         const char *LuaPitchKeyOctave = "octave";
         const char *LuaPitchKeyRoot = "root";
@@ -143,8 +144,12 @@ namespace compiler
             const documentModel::ChordDef *chordDef;
             const documentModel::Event *chordEvent;
             const LuaVoicingStrategy::Pitches *absolutePitches;
-            LuaPitches(const documentModel::ChordDef *chordDef, const documentModel::Event *chordEvent, const VoicingStrategy::Pitches *absolutePitches)
-                : chordDef(chordDef), chordEvent(chordEvent), absolutePitches(absolutePitches)
+            const documentModel::Event::Tags *tags;
+            LuaPitches(const documentModel::ChordDef *chordDef, 
+                const documentModel::Event *chordEvent, 
+                const VoicingStrategy::Pitches *absolutePitches,
+                const documentModel::Event::Tags *tags)
+                : chordDef(chordDef), chordEvent(chordEvent), absolutePitches(absolutePitches), tags(tags)
             {
             }
             void push(lua_State *L);
@@ -168,6 +173,21 @@ namespace compiler
             top = lua_gettop(L);
             lua_pushstring(L, LuaPitchKeyPitch);
             lua_pushinteger(L, pitchDef.pitch);
+            lua_settable(L, top);
+
+            top = lua_gettop(L);
+            lua_pushstring(L, LuaPitchKeyTags);
+            { // tags
+                lua_createtable(L, tags->size(), 0);
+                int i = 1;
+                for (const auto &tag : *tags)
+                {
+                    auto subTop = lua_gettop(L);
+                    lua_pushinteger(L, i++);
+                    lua_pushstring(L, tag.c_str());
+                    lua_settable(L, subTop);
+                }
+            }
             lua_settable(L, top);
         }
 
@@ -259,16 +279,17 @@ namespace compiler
     }
 
     LuaVoicingStrategy::Pitches LuaVoicingStrategy::solve(const documentModel::Event &chord,
-                                                        const documentModel::ChordDef &def,
-                                                        const Pitches &absolutePitches,
-                                                        const TimeInfo &t)
+        const documentModel::ChordDef &def,
+        const Pitches &absolutePitches,
+        const documentModel::Event::Tags &tags,
+        const TimeInfo &t)
     {
         try
         {
             lua_getglobal(L, LUA_VOICING_STRATEGY_FENTRY);
             luaChord::LuaChord luaChord(&def, &chord);
             luaChord.push(L);
-            luaPitches::LuaPitches luaPitches(&def, &chord, &absolutePitches);
+            luaPitches::LuaPitches luaPitches(&def, &chord, &absolutePitches, &tags);
             luaPitches.push(L);
             pushParameters(L, ALuaWithParameter::parameters);
             lua::LuaTimeInfo(t).push(L);

@@ -205,7 +205,17 @@ namespace compiler
 
 	void DefinitionsServer::degreeToAbsoluteNote(IContextPtr ctx, const Event &chordEvent, const Event &degreeEvent, Event &outEvent, bool throwIfChordNotFound)
 	{
-		degreeToAbsoluteNote(ctx->voicingStrategies(), ctx->getTimeInfo(), chordEvent, degreeEvent, outEvent, throwIfChordNotFound, true);
+		tmpContext = ctx;
+		try 
+		{
+			degreeToAbsoluteNote(ctx->voicingStrategies(), ctx->getTimeInfo(), chordEvent, degreeEvent, outEvent, throwIfChordNotFound, true);
+		}
+		catch(...)
+		{
+			tmpContext = nullptr;
+			throw;
+		}
+		tmpContext = nullptr;
 	}
 
 	void DefinitionsServer::degreeToAbsoluteNote(const VoicingStrategies &voicingStrategies, const TimeInfo &timeInfo, const Event &chordEvent, const Event &degreeEvent, Event &outEvent, bool throwIfChordNotFound, bool visit)
@@ -246,7 +256,13 @@ namespace compiler
 				auto absPitchB = b.pitch + (b.octave * com::NotesPerOctave);
 				return absPitchA < absPitchB;
 			});
-			absolutePitches = voicingStratgy->solve(chordEvent, *chordDef, absolutePitches, timeInfo);
+			auto tags = Event::Tags(degreeEvent.tags.begin(), degreeEvent.tags.end());
+			if (tmpContext)
+			{
+				const auto ctxTags = tmpContext->getTags();
+				tags.insert(ctxTags.begin(), ctxTags.end());
+			}
+			absolutePitches = voicingStratgy->solve(chordEvent, *chordDef, absolutePitches, tags, timeInfo);
 			for(const auto &pitch : absolutePitches)
 			{
 				if (pitch.originalDegree == documentModel::PitchDef::NoPitch)
