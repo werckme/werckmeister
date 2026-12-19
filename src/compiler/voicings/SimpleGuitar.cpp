@@ -57,12 +57,16 @@ namespace compiler
 		});
 	}
 
-	SimpleGuitar::Pitches SimpleGuitar::solve(const documentModel::Event &chord, const documentModel::ChordDef &def, const Pitches &absolutePitches, const TimeInfo &timeInfo)
+	SimpleGuitar::Pitches SimpleGuitar::solve(const documentModel::Event &chord, 
+		const documentModel::ChordDef &def, 
+		const Pitches &absolutePitches, 
+		const documentModel::Event::Tags &tags,
+		const TimeInfo &timeInfo)
 	{
 
 		if (absolutePitches.size() < 3)
 		{
-			return Base::solve(chord, def, absolutePitches, timeInfo);
+			return Base::solve(chord, def, absolutePitches, tags, timeInfo);
 		}
 		bool lowerRange = parameters[argumentNames.SimpleGuitarVoicingStrategy.Range].value<com::String>() == "lowerRange";
 		Pitches result;
